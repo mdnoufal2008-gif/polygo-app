@@ -1,1 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PolyGo — Language Prep</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="PolyGo" />
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .hdr-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--text);
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 16px 60px;
+    }
+    .bar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.15s ease;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--accent); }
+    .pill.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    h2 { margin: 0 0 8px; font-size: 1.25rem; }
+    h3 { margin: 16px 0 8px; font-size: 1.02rem; color: var(--text); }
+    p { margin: 6px 0; color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--bg); color: var(--text); font-weight: 700; }
+    .callout {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .ans-box {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      font-size: 0.9rem;
+      display: none;
+    }
+    .ans-box.open { display: block; }
+    .accent-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+    .accent-btn {
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    input[type="text"], select {
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    .feedback-ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-top: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .feedback-bad {
+      background: var(--bad-bg);
+      color: var(--bad);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-top: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      place-items: center;
+      z-index: 60;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      width: 100%;
+      max-width: 380px;
+      border: 1px solid var(--border);
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+  </style>
+</head>
+<body>
 
+<header>
+  <div class="hdr-inner">
+    <div class="brand">
+      <div class="brand-badge">PG</div>
+      <span>PolyGo</span>
+    </div>
+    <button class="btn-ghost" id="openProfileBtn">Profile: Guest</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Top Language Selector -->
+  <section class="bar-card" aria-label="Select Language">
+    <strong style="font-size:0.9rem;color:var(--muted);">Select Language:</strong>
+    <div class="btn-group" id="langBar">
+      <button class="pill active" data-lang="0">Spanish</button>
+      <button class="pill" data-lang="1">French</button>
+      <button class="pill" data-lang="2">German</button>
+      <button class="pill" data-lang="3">Japanese</button>
+    </div>
+  </section>
+
+  <!-- Theory | Lab Bar -->
+  <section class="bar-card">
+    <div class="btn-group" id="modeBar">
+      <button class="pill active" data-mode="0">Theory</button>
+      <button class="pill" data-mode="1">Lab</button>
+    </div>
+    <div class="btn-group" id="subBar">
+      <button class="pill active" data-sub="0">Study Notes</button>
+      <button class="pill" data-sub="1">Practice Bank</button>
+      <button class="pill" data-sub="2">Quiz</button>
+    </div>
+  </section>
+
+  <!-- Modules 1-5 Bar (visible in Theory mode) -->
+  <section class="bar-card" id="modBarWrap">
+    <strong style="font-size:0.9rem;color:var(--muted);">Modules:</strong>
+    <div class="btn-group" id="modBar">
+      <button class="pill active" data-mod="0">Mod 1</button>
+      <button class="pill" data-mod="1">Mod 2</button>
+      <button class="pill" data-mod="2">Mod 3</button>
+      <button class="pill" data-mod="3">Mod 4</button>
+      <button class="pill" data-mod="4">Mod 5</button>
+    </div>
+  </section>
+
+  <!-- Dynamic Content Container -->
+  <div id="appRoot"></div>
+
+  <!-- Past Papers Vault (Separate Sections Per Language) -->
+  <section class="card" id="papersVault" style="margin-top:26px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+      <div>
+        <h2 style="margin:0;">Past Papers Vault (CAT / FAT / DA / Quiz)</h2>
+        <p style="margin:4px 0 0;font-size:0.9rem;">Upload or browse shared question papers in separate sections for each language.</p>
+      </div>
+      <div class="btn-group" id="paperLangTabs">
+        <button class="pill active" data-plang="0">Spanish</button>
+        <button class="pill" data-plang="1">French</button>
+        <button class="pill" data-plang="2">German</button>
+        <button class="pill" data-plang="3">Japanese</button>
+      </div>
+    </div>
+
+    <form id="paperUploadForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;background:var(--bg);padding:14px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;">
+      <select id="paperType" required>
+        <option value="CAT-1">CAT-1</option>
+        <option value="CAT-2">CAT-2</option>
+        <option value="FAT">FAT</option>
+        <option value="DA">DA (Digital Assignment)</option>
+        <option value="Quiz">Quiz</option>
+      </select>
+      <input id="paperSlot" type="text" placeholder="Slot / Year (e.g. A1 - 2026)" required />
+      <input id="paperUploader" type="text" placeholder="Your Name / Reg. No." required />
+      <input id="paperFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" required style="background:#fff;padding:6px;border:1px solid #cbd5e1;border-radius:10px;" />
+      <button type="submit" class="btn-primary" id="paperUploadBtn">Upload to Spanish</button>
+    </form>
+
+    <div id="paperStatus" style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;"></div>
+    <div id="papersList" style="display:grid;gap:10px;"></div>
+  </section>
+</main>
+
+<!-- Profile Modal -->
+<div class="modal-backdrop" id="profileModal">
+  <div class="modal">
+    <h2 style="margin-bottom:6px;">Student Profile</h2>
+    <p style="font-size:0.88rem;margin-bottom:12px;">Saved locally in your browser and attached to usage logs when connected.</p>
+    <div style="display:grid;gap:10px;">
+      <input id="profName" type="text" placeholder="Full Name" />
+      <input id="profReg" type="text" placeholder="Reg. No. (e.g. 24BCE1001)" />
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+        <button class="btn-ghost" id="closeProfileBtn">Cancel</button>
+        <button class="btn-primary" id="saveProfileBtn">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ---- Config ----
+  const API_URL = 'YOUR_APPS_SCRIPT_URL'; // Paste your Google Apps Script Web App URL here
+  const LANGS = [
+    { key: 'es', name: 'Spanish', tts: 'es-ES', accents: ['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü', '¿', '¡'] },
+    { key: 'fr', name: 'French', tts: 'fr-FR', accents: ['é', 'è', 'ê', 'ë', 'à', 'â', 'ç', 'î', 'ï', 'ô', 'ù', 'û', 'œ'] },
+    { key: 'de', name: 'German', tts: 'de-DE', accents: ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'] },
+    { key: 'ja', name: 'Japanese', tts: 'ja-JP', accents: ['は', 'が', 'を', 'に', 'で', 'へ', 'の', 'と', 'から', 'まで'] }
+  ];
+  const CATS = ['Vocabulary', 'Fill in the Blanks', 'Translation', 'Error Correction', 'Grammar / Particles', 'Sentence Building'];
+
+  // ---- Safe Storage with In-Memory Fallback ----
+  const memStore = {};
+  function safeGet(k, fallback = '') {
+    try { return window.localStorage.getItem(k) ?? fallback; } catch { return memStore[k] ?? fallback; }
+  }
+  function safeSet(k, v) {
+    try { window.localStorage.setItem(k, v); } catch { memStore[k] = String(v); }
+  }
+
+  // ---- Service Worker Registration (PWA) ----
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  // ---- Usage Tracking ----
+  function logUsage(action, details) {
+    if (!API_URL || API_URL.includes('YOUR_APPS_SCRIPT_URL')) return;
+    const payload = {
+      kind: 'log',
+      name: safeGet('polygo_user_name', 'Guest'),
+      regNo: safeGet('polygo_user_reg', '-'),
+      action,
+      language: LANGS[state.lang].name,
+      details: details || ''
+    };
+    try {
+      fetch(API_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    } catch {}
+  }
+
+  // ---- Text-to-Speech ----
+  function speakText(text, langCode) {
+    try {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = langCode;
+      window.speechSynthesis.speak(u);
+    } catch {}
+  }
+
+  // ---- Curriculum Data (Modules 1–5 Study Notes + Practice + Labs) ----
+  const DATA = [
+    // 0: SPANISH
+    {
+      modules: [
+        {
+          title: 'Module 1: Greetings, Alphabet & Introductions',
+          guide: 'Spanish is almost completely phonetic: every letter is pronounced consistently. Nouns have gender (masculine <b>el</b>, feminine <b>la</b>).',
+          rows: [['Hola / Buenos días', 'Hello / Good morning'], ['¿Cómo te llamas?', 'What is your name?'], ['Me llamo...', 'My name is...'], ['Mucho gusto', 'Nice to meet you']],
+          exceptions: '<b>H</b> is always silent (<i>hola</i> → "ola"). <b>Ll</b> sounds like "y". <b>Ñ</b> sounds like "ny" in canyon.',
+          tricky: '<b>¿Cómo estás?</b> (informal) vs. <b>¿Cómo está usted?</b> (formal/respectful).'
+        },
+        {
+          title: 'Module 2: Ser vs. Estar, Family & Numbers',
+          guide: 'Both <b>ser</b> and <b>estar</b> mean "to be". Use <b>DOCTOR</b> for <i>ser</i> (permanent traits/identity) and <b>PLACE</b> for <i>estar</i> (location/temporary states).',
+          rows: [['Soy estudiante', 'I am a student (ser)'], ['Estoy cansado', 'I am tired (estar)'], ['La madre / El padre', 'Mother / Father'], ['Tengo 20 años', 'I am 20 years old']],
+          exceptions: 'Age uses <b>tener</b> ("to have"), never <i>ser</i>. Do not say <i>*Soy 20 años</i>.',
+          tricky: '<i>La manzana es verde</i> (it is a green variety) vs. <i>La manzana está verde</i> (it is unripe).'
+        },
+        {
+          title: 'Module 3: Food, Articles & Gustar',
+          guide: '<b>Gustar</b> literally means "to be pleasing to". The thing you like is the grammatical subject.',
+          rows: [['Me gusta el café', 'I like coffee (singular)'], ['Me gustan las tapas', 'I like tapas (plural)'], ['La cuenta, por favor', 'The bill, please'], ['Quiero agua', 'I want water']],
+          exceptions: 'Use <b>gusta</b> for singular nouns AND infinitive verbs; use <b>gustan</b> for plural nouns.',
+          tricky: '<i>El agua</i> is feminine even though it uses <i>el</i> to avoid double "a" sounds.'
+        },
+        {
+          title: 'Module 4: Time, Days & Daily Routine',
+          guide: 'Tell time with <b>Es la una</b> (1:00) and <b>Son las + hour</b> (2:00–12:00). Reflexive verbs describe daily routines (<i>me despierto, me ducho</i>).',
+          rows: [['Es la una y media', 'It is 1:30'], ['Son las ocho', 'It is 8:00'], ['Me levanto a las 7', 'I wake up at 7'], ['Los lunes', 'On Mondays']],
+          exceptions: 'Days of the week and months are <b>not</b> capitalized in Spanish.',
+          tricky: 'Use <b>el lunes</b> for "on Monday", not <i>*en lunes</i>.'
+        },
+        {
+          title: 'Module 5: Demonstratives & Question Words',
+          guide: 'Spanish has three distances: <b>este</b> (this), <b>ese</b> (that), <b>aquel</b> (that over there). Question words always carry an accent mark.',
+          rows: [['¿Qué? / ¿Cuál?', 'What? / Which?'], ['¿Dónde? / ¿Cuándo?', 'Where? / When?'], ['¿Quién? / ¿Cuánto?', 'Who? / How much?'], ['Este libro', 'This book']],
+          exceptions: 'Use <b>¿Cuál es...?</b> when asking for a name, number, or choice before <i>ser</i>.',
+          tricky: '<b>Por qué</b> (why, two words + accent) vs. <b>porque</b> (because, one word).'
+        }
+      ],
+      practice: [
+        { cat: 0, mod: 0, q: 'Translate into Spanish: "Good morning"', a: 'Buenos días', exp: 'Standard morning greeting in Spanish.' },
+        { cat: 1, mod: 0, q: 'Fill in the blank: Yo ___ estudiante. (ser)', a: 'soy', exp: 'First-person singular of ser.' },
+        { cat: 2, mod: 1, q: 'Translate: "I am 19 years old."', a: 'Tengo diecinueve años.', exp: 'Age uses tener + años.' },
+        { cat: 3, mod: 1, q: 'Correct: "Soy en Madrid."', a: 'Estoy en Madrid.', exp: 'Location always uses estar.' },
+        { cat: 4, mod: 2, q: 'Choose: Me ___ (gusta / gustan) los libros.', a: 'gustan', exp: 'Plural noun "los libros" takes gustan.' },
+        { cat: 5, mod: 3, q: 'Build a sentence: (8:00 / es / son / las / ocho)', a: 'Son las ocho.', exp: 'Hours 2–12 use Son las.' },
+        { cat: 0, mod: 4, q: 'What does "¿Dónde?" mean?', a: 'Where?', exp: 'Question words carry a written accent.' }
+      ],
+      labs: [
+        { title: 'Lab 1: Alphabet, Pronunciation & Greetings', text: 'Practice vowels (a, e, i, o, u), rolled r, ñ, and perform a polite 4-line self-introduction dialogue.' },
+        { title: 'Lab 2: Listening — Numbers, Time & Dates', text: 'Dictation drills on phone numbers, clock times (y cuarto, y media, menos diez), and birthdays.' },
+        { title: 'Lab 3: Speaking — Family & Campus Life', text: 'Describe 3 family members (name, age, profession) and your favorite room using hay / estar.' },
+        { title: 'Lab 4: Roleplay — Ordering at a Café', text: 'Model dialogue: ordering food/drinks, asking for the bill (La cuenta, por favor), and expressing likes with gustar.' }
+      ]
+    },
+    // 1: FRENCH
+    {
+      modules: [
+        {
+          title: 'Module 1: Greetings, Alphabet & Introductions',
+          guide: 'Final consonants are often silent (<i>salut, paris</i>). Use <b>tu</b> with friends and <b>vous</b> formally.',
+          rows: [['Bonjour / Bonsoir', 'Hello / Good evening'], ['Comment vous appelez-vous ?', 'What is your name? (formal)'], ['Je m’appelle...', 'My name is...'], ['Enchanté(e)', 'Nice to meet you']],
+          exceptions: '<b>CaReFuL</b> rule: final C, R, F, L are usually pronounced.',
+          tricky: 'Use <b>de</b> + country/city carefully; watch liaison in <i>vous avez</i> ("voo-zah-vay").'
+        },
+        {
+          title: 'Module 2: Être, Avoir, Family & Numbers',
+          guide: '<b>Être</b> (to be) and <b>avoir</b> (to have) are essential irregular verbs.',
+          rows: [['Je suis étudiant', 'I am a student'], ['J’ai 20 ans', 'I am 20 years old'], ['La mère / Le père', 'Mother / Father'], ['Il y a...', 'There is / There are']],
+          exceptions: 'In negation, <b>un / une / des</b> become <b>de</b> (<i>Je n’ai pas de frère</i>).',
+          tricky: 'French counts 70 as <i>soixante-dix</i> (60+10) and 80 as <i>quatre-vingts</i> (4×20).'
+        },
+        {
+          title: 'Module 3: Food, Partitive Articles & Preferences',
+          guide: 'Use partitive articles (<b>du, de la, de l’, des</b>) for unspecified quantities of food/drink.',
+          rows: [['Je voudrais du pain', 'I would like some bread'], ['Je bois de l’eau', 'I drink water'], ['J’aime le fromage', 'I like cheese'], ['L’addition, s’il vous plaît', 'The bill, please']],
+          exceptions: 'With verbs of preference (<i>aimer, adorer, détester</i>), always use <b>le/la/les</b>, never partitives.',
+          tricky: 'After negation, <i>du/de la/des</i> turn into <b>de / d’</b>.'
+        },
+        {
+          title: 'Module 4: Time, Days & Daily Routine',
+          guide: 'Use the 24-hour clock for schedules and reflexive verbs (<i>se réveiller, se lever</i>) for routines.',
+          rows: [['Il est huit heures', 'It is 8:00'], ['Il est midi', 'It is noon'], ['Je me lève à 7h', 'I wake up at 7'], ['Aujourd’hui / Demain', 'Today / Tomorrow']],
+          exceptions: 'Months and days of the week are lowercase in French.',
+          tricky: 'Say <b>je vais à l’université</b>, not <i>*à la université</i> (elision).'
+        },
+        {
+          title: 'Module 5: Demonstratives & Question Words',
+          guide: 'Demonstrative adjectives agree in gender/number: <b>ce</b> (masc.), <b>cet</b> (masc. vowel/silent h), <b>cette</b> (fem.), <b>ces</b> (plural).',
+          rows: [['Ce livre / Cet hôtel', 'This book / This hotel'], ['Cette table / Ces stylos', 'This table / These pens'], ['Qui / Quoi / Où / Quand', 'Who / What / Where / When'], ['Combien coûte... ?', 'How much does ... cost?']],
+          exceptions: 'Always use <b>est-ce que</b> for easy yes/no questions without inversion.',
+          tricky: '<b>Quel / Quelle / Quels / Quelles</b> all mean "which/what" and must agree with the noun.'
+        }
+      ],
+      practice: [
+        { cat: 0, mod: 0, q: 'Translate into French: "Good evening"', a: 'Bonsoir', exp: 'Used from late afternoon/evening onward.' },
+        { cat: 1, mod: 1, q: 'Fill in: J’___ vingt ans. (avoir)', a: 'ai', exp: 'Age uses avoir in French.' },
+        { cat: 2, mod: 2, q: 'Translate: "I like chocolate."', a: "J'aime le chocolat.", exp: 'Preference verbs take definite articles.' },
+        { cat: 3, mod: 2, q: 'Correct: "Je n’ai pas des livres."', a: "Je n'ai pas de livres.", exp: 'Negative turns des into de.' },
+        { cat: 4, mod: 4, q: 'Choose: ___ (Ce / Cet) étudiant est français.', a: 'Cet', exp: 'Masculine noun starting with a vowel.' },
+        { cat: 5, mod: 3, q: 'Build: (est / Il / heures / neuf)', a: 'Il est neuf heures.', exp: 'Standard time expression.' }
+      ],
+      labs: [
+        { title: 'Lab 1: Phonetics, Accents & Greetings', text: 'Practice nasal vowels (on, an, in), silent final letters, and formal vs. informal introductions.' },
+        { title: 'Lab 2: Dictation & Sentence Reordering', text: 'Short audio dictation on numbers, dates, and times plus syntax reordering drills.' },
+        { title: 'Lab 3: Picture Description & Daily Routine', text: 'Describe a scene using Il y a and present-tense reflexive verbs.' },
+        { title: 'Lab 4: Café & Market Roleplay', text: 'Polite requests with Je voudrais..., partitive articles, and asking prices.' },
+        { title: 'Lab 5: Group Discussion & Digital Tools', text: 'Structured mini-discussion starters with rubric and offline reference cards.' }
+      ]
+    },
+    // 2: GERMAN
+    {
+      modules: [
+        {
+          title: 'Module 1: Alphabet, Landkarte & Begrüßungen',
+          guide: 'All German nouns are <b>capitalized</b>. In main clauses, the conjugated verb is always in <b>Position 2</b>.',
+          rows: [['Guten Morgen / Tag', 'Good morning / Good day'], ['Wie heißen Sie?', 'What is your name? (formal)'], ['Ich komme aus Indien', 'I come from India'], ['Auf Wiedersehen / Tschüss', 'Goodbye / Bye']],
+          exceptions: '<b>W</b> sounds like English "v"; <b>V</b> sounds like "f"; <b>J</b> sounds like "y"; <b>Z</b> sounds like "ts".',
+          tricky: '<b>ß</b> (Eszett) appears after long vowels/diphthongs (<i>Straße, heißen</i>).'
+        },
+        {
+          title: 'Module 2: Hobbys, Berufe & Verb Conjugation',
+          guide: 'Regular verbs take endings <b>-e, -st, -t, -en, -t, -en</b>. Professions drop the article after <i>sein</i>.',
+          rows: [['Ich bin Ingenieur', 'I am an engineer'], ['Ich spiele Fußball', 'I play football'], ['Was sind Sie von Beruf?', 'What is your profession?'], ['gern / nicht gern', 'gladly / not gladly']],
+          exceptions: 'Say <b>Ich bin Student</b>, NOT <i>*Ich bin ein Student</i>.',
+          tricky: '<i>fahren → du fährst, er fährt</i> (vowel change in 2nd & 3rd person singular).'
+        },
+        {
+          title: 'Module 3: Alltag, Familie & Akkusativ',
+          guide: 'In the Akkusativ (direct object), only the <b>masculine</b> article changes: <b>der → den</b>, <b>ein → einen</b>.',
+          rows: [['Ich habe einen Bruder', 'I have a brother'], ['Das ist meine Mutter', 'This is my mother'], ['Ich stehe um 7 Uhr auf', 'I get up at 7'], ['am Montag', 'on Monday']],
+          exceptions: 'Separable verbs (<i>aufstehen, einkaufen</i>) split: prefix goes to the very end.',
+          tricky: 'Possessive articles mirror <i>ein</i> endings: <i>mein Bruder / meine Schwester / meinen Bruder (Akk.)</i>.'
+        },
+        {
+          title: 'Module 4: Essen & Trinken',
+          guide: 'Use <b>möchten</b> (would like) for polite ordering and <b>kein/keine</b> to negate nouns without an article.',
+          rows: [['Ich möchte einen Kaffee', 'I would like a coffee'], ['Ich habe keinen Hunger', 'I am not hungry'], ['Die Rechnung, bitte', 'The bill, please'], ['Das schmeckt gut!', 'That tastes good!']],
+          exceptions: 'Use <b>nicht</b> for verbs/adjectives, <b>kein</b> for nouns.',
+          tricky: '<i>essen</i> is irregular: <i>du isst, er isst</i>.'
+        },
+        {
+          title: 'Module 5: Einladungsschreiben & W-Fragen',
+          guide: 'W-questions start with a W-word and keep the verb in <b>Position 2</b>.',
+          rows: [['Wer / Was / Wo / Wann', 'Who / What / Where / When'], ['Wie viel? / Warum?', 'How much? / Why?'], ['Liebe/r ...,', 'Dear ..., (letter)'], ['Viele Grüße', 'Kind regards']],
+          exceptions: 'Yes/No questions move the verb to <b>Position 1</b>.',
+          tricky: 'Watch <b>wo</b> (location) vs. <b>woher</b> (origin) vs. <b>wohin</b> (destination).'
+        }
+      ],
+      practice: [
+        { cat: 0, mod: 0, q: 'Translate into German: "Good morning"', a: 'Guten Morgen', exp: 'Standard morning greeting.' },
+        { cat: 1, mod: 1, q: 'Fill in: Ich ___ Student. (sein)', a: 'bin', exp: 'No indefinite article with professions.' },
+        { cat: 2, mod: 2, q: 'Translate: "I have a brother."', a: 'Ich habe einen Bruder.', exp: 'Masculine Akkusativ takes einen.' },
+        { cat: 3, mod: 3, q: 'Correct: "Ich esse nicht Brot."', a: 'Ich esse kein Brot.', exp: 'Negate nouns with kein.' },
+        { cat: 4, mod: 4, q: 'Choose: ___ (Wo / Woher) kommen Sie?', a: 'Woher', exp: 'Origin uses woher + aus.' },
+        { cat: 5, mod: 2, q: 'Build: (um / Ich / auf / 7 Uhr / stehe)', a: 'Ich stehe um 7 Uhr auf.', exp: 'Separable prefix auf goes to the end.' }
+      ],
+      labs: [
+        { title: 'Experiment 1: Alphabet, Landkarte & Begrüßungen', text: 'Practice umlauts (ä, ö, ü), ß, D-A-CH countries (Deutschland, Österreich, Schweiz), and greeting/farewell audio cards.' },
+        { title: 'Experiment 2: Hörverstehen — Hobbys und Berufe', text: 'Listening script on hobbies and jobs with zero-article profession checks.' },
+        { title: 'Experiment 3: Sprechen — Alltag und Familie', text: 'Guided monologue covering daily routine with separable verbs and family members.' },
+        { title: 'Experiment 4: Gespräche führen — Essen und Trinken', text: 'Restaurant and supermarket roleplay dialogues using möchten and Akkusativ.' },
+        { title: 'Experiment 5: Leseverstehen — Einladungsschreiben', text: 'Sample birthday invitation letter with comprehension prompts and reusable phrases.' }
+      ],
+      refs: [
+        'Netzwerk neu A1.1 — Dengler, Rusch, Schmitz, Sieber (Ernst Klett, 2019)',
+        'Netzwerk A1 — Dengler, Rusch, Schmitz, Sieber (Ernst Klett, 2017)',
+        'Lagune — Hartmut Aufderstraße, Jutta Müller (Thomas Storz, 2012)',
+        'Deutsche Sprachlehre für Ausländer — Heinz Griesbach, Dora Schulz (2013)',
+        'Studio d A1 — Hermann Funk, Christina Kuhn (Cornelsen, 2010)'
+      ]
+    },
+    // 3: JAPANESE
+    {
+      modules: [
+        {
+          title: 'Module 1: Introduction, Hiragana, Katakana, Kanji & Greetings',
+          guide: 'Japanese uses 3 scripts together: <b>Hiragana</b> (grammar/native words), <b>Katakana</b> (foreign loanwords), and <b>Kanji</b> (meanings). Word order is <b>S-O-V</b> (verb always at the end).',
+          rows: [['おはようございます', 'Good morning (Ohayō gozaimasu)'], ['こんにちは', 'Hello / Good afternoon (Konnichiwa)'], ['すみません', 'Excuse me / Sorry (Sumimasen)'], ['はじめまして', 'Nice to meet you (Hajimemashite)']],
+          exceptions: 'As particles: <b>は</b> is read <i>wa</i>, <b>へ</b> is read <i>e</i>, and <b>を</b> is read <i>o</i>. Never attach <b>-san</b> to your own name.',
+          tricky: '4, 7, 9 have two readings: use <i>yon / nana / kyū</i> generally; avoid <i>shi</i> (4) and <i>ku</i> (9) in everyday counting.'
+        },
+        {
+          title: 'Module 2: My Family & My Home',
+          guide: 'Use humble <b>Uchi</b> words for your own family (<i>chichi, haha, ani</i>) when talking to outsiders, and polite <b>Soto</b> words (<i>otōsan, okāsan, oniisan</i>) for someone else’s family.',
+          rows: [['ちち / おとうさん', 'My father / Someone else’s father'], ['あります', 'Exists (non-living: rooms, objects)'], ['います', 'Exists (living: people, pets)'], ['きれいですね！', 'How pretty / clean!']],
+          exceptions: 'Use <b>います</b> for pets/people and <b>あります</b> for objects/furniture. Location takes <b>に</b>; the thing existing takes <b>が</b>.',
+          tricky: 'Both flower and nose are pronounced <b>hana</b> (花 / 鼻)—context tells you which.'
+        },
+        {
+          title: 'Module 3: My Favorite Food',
+          guide: 'Two adjective types: <b>い-adjectives</b> (negative: drop い → add くない) and <b>な-adjectives</b> (add な before a noun; negative: じゃ ありません).',
+          rows: [['カレーを ください', 'One curry, please'], ['ラーメンが すきです', 'I like ramen'], ['いただきます', 'Before eating'], ['ごちそうさまでした', 'After eating']],
+          exceptions: '<b>きれい</b> (pretty) and <b>ゆうめい</b> (famous) end in -i but are <b>な-adjectives</b>! <b>いい</b> (good) becomes <b>よくない</b>.',
+          tricky: '<b>すき</b> (like) always takes particle <b>が</b>, NEVER を.'
+        },
+        {
+          title: 'Module 4: My Routine',
+          guide: 'Polite verbs end in <b>-ます</b> (present/future), <b>-ません</b> (negative), <b>-ました</b> (past), <b>-ませんでした</b> (past negative). Put <b>に</b> after specific times/days.',
+          rows: [['6じに おきます', 'I wake up at 6'], ['7じはん', '7:30'], ['げつようび / にちようび', 'Monday / Sunday'], ['から ... まで', 'From ... until ...']],
+          exceptions: 'Do <b>NOT</b> put に after relative time words (<i>kyō, ashita, kinō, mainichi</i>). Never add <i>desu</i> after a <i>-masu</i> verb.',
+          tricky: 'Time/month traps: 4:00 = <b>よじ</b>, 7:00 = <b>しちじ</b>, 9:00 = <b>くじ</b>; April = <b>しがつ</b>, September = <b>くがつ</b>.'
+        },
+        {
+          title: 'Module 5: Who Is This Person? (KO-SO-A-DO & Questions)',
+          guide: '<b>こ</b> (near me), <b>そ</b> (near you), <b>あ</b> (far from both), <b>ど</b> (question). Standalone: <b>これ/それ/あれ/どれ</b>. Before a noun: <b>この/その/あの/どの</b>.',
+          rows: [['これは なんですか', 'What is this?'], ['あの ひとは だれですか', 'Who is that person?'], ['トイレは どこですか', 'Where is the restroom?'], ['たんじょうびは いつですか', 'When is your birthday?']],
+          exceptions: 'Before d/t/n sounds (like <i>desu</i>), <b>なに</b> changes to <b>なん</b>.',
+          tricky: 'Use <b>どなた</b> instead of <i>dare</i> when asking politely about teachers or elders.'
+        }
+      ],
+      practice: [
+        { cat: 0, mod: 0, q: 'Translate into Japanese script: "Good morning"', a: 'おはようございます', exp: 'BJAP101L polite morning greeting.' },
+        { cat: 1, mod: 1, q: 'Fill in the blank: へやに いぬが ___ 。(exists - living)', a: 'います', exp: 'Living things (people/pets) take います.' },
+        { cat: 2, mod: 1, q: 'Translate: "My father is a doctor."', a: 'わたしの ちちは いしゃです。', exp: 'Use humble ちち for your own father.' },
+        { cat: 3, mod: 2, q: 'Correct: "わたしは ラーメンを すきです。"', a: 'わたしは ラーメンが すきです。', exp: 'すき takes が, not を.' },
+        { cat: 4, mod: 3, q: 'Fill in: まいにち 6じ ___ おきます。', a: 'に', exp: 'Specific clock times take particle に.' },
+        { cat: 5, mod: 4, q: 'Choose: ___ ほんは わたしのです。(これ / この)', a: 'この', exp: 'Before a noun, always use この.' },
+        { cat: 2, mod: 0, q: 'Translate: "Nice to meet you" (first meeting)', a: 'はじめまして', exp: 'Standard VIT BJAP101L self-intro opener.' }
+      ],
+      labs: [] // Japanese Lab placeholder
+    }
+  ];
+
+  // ---- App State ----
+  const state = {
+    lang: 0,
+    mode: 0, // 0 Theory, 1 Lab
+    sub: 0,  // 0 Notes, 1 Practice, 2 Quiz
+    mod: 0,
+    catFilter: -1, // -1 All
+    quizLen: 10,
+    quizScope: 'mod', // 'mod' or 'all'
+    quizActive: false,
+    quizIdx: 0,
+    quizScore: 0,
+    quizItems: [],
+    quizAnswered: false,
+    paperLang: 0
+  };
+
+  // ---- Rendering ----
+  function renderHeaderProfile() {
+    const name = safeGet('polygo_user_name', 'Guest');
+    document.getElementById('openProfileBtn').textContent = 'Profile: ' + name;
+  }
+
+  function renderBars() {
+    document.querySelectorAll('#langBar .pill').forEach(b => b.classList.toggle('active', Number(b.dataset.lang) === state.lang));
+    document.querySelectorAll('#modeBar .pill').forEach(b => b.classList.toggle('active', Number(b.dataset.mode) === state.mode));
+    document.querySelectorAll('#subBar .pill').forEach(b => b.classList.toggle('active', Number(b.dataset.sub) === state.sub));
+    document.querySelectorAll('#modBar .pill').forEach(b => b.classList.toggle('active', Number(b.dataset.mod) === state.mod));
+    document.getElementById('subBar').style.display = state.mode === 0 ? 'flex' : 'none';
+    document.getElementById('modBarWrap').style.display = state.mode === 0 ? 'flex' : 'none';
+  }
+
+  function renderNotes(root) {
+    const langObj = LANGS[state.lang];
+    const m = DATA[state.lang].modules[state.mod];
+    const rowsHtml = m.rows.map(([src, en], i) => `
+      <tr>
+        <td><b>${src}</b> <button class="btn-ghost" style="padding:2px 8px;font-size:0.75rem;margin-left:6px;" data-speak="${i}">Listen</button></td>
+        <td>${en}</td>
+      </tr>
+    `).join('');
+
+    root.innerHTML = `
+      <div class="card">
+        <span class="tag">${langObj.name}</span>
+        <h2 style="margin-top:8px;">${m.title}</h2>
+        <h3>Beginner Guide</h3>
+        <p>${m.guide}</p>
+        <h3>Key Phrases & Grammar</h3>
+        <table>
+          <thead><tr><th>${langObj.name}</th><th>English</th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <div class="callout">
+          <strong>Exceptions & Tricky Rules:</strong> ${m.exceptions}
+        </div>
+        <h3>Tricky Examples</h3>
+        <p>${m.tricky}</p>
+      </div>
+    `;
+    root.querySelectorAll('[data-speak]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.speak);
+        speakText(m.rows[idx][0], langObj.tts);
+      });
+    });
+  }
+
+  function renderPractice(root) {
+    const langObj = LANGS[state.lang];
+    const all = DATA[state.lang].practice;
+    const filtered = all.filter(item => item.mod === state.mod && (state.catFilter === -1 || item.cat === state.catFilter));
+
+    const filterBtns = `<button class="pill ${state.catFilter === -1 ? 'active' : ''}" data-cat="-1">All</button>` +
+      CATS.map((c, i) => `<button class="pill ${state.catFilter === i ? 'active' : ''}" data-cat="${i}">${c}</button>`).join('');
+
+    const cards = filtered.length ? filtered.map((item, i) => `
+      <div class="q-card">
+        <div class="q-meta">
+          <span>${CATS[item.cat]}</span>
+          <button class="btn-ghost" style="padding:2px 8px;font-size:0.75rem;" data-pspeak="${i}">Listen</button>
+        </div>
+        <div style="font-weight:600;margin-bottom:8px;">${item.q}</div>
+        <button class="btn-ghost" data-toggle="${i}">Show Answer</button>
+        <div class="ans-box" id="ans-${i}">
+          <strong>Answer:</strong> ${item.a}<br />
+          <span style="color:var(--muted);">${item.exp}</span>
+        </div>
+      </div>
+    `).join('') : `<div class="card"><p>No items in this filter yet. Try switching to <b>All</b> categories.</p></div>`;
+
+    root.innerHTML = `
+      <div class="card">
+        <h2>${langObj.name} Practice Bank — Module ${state.mod + 1}</h2>
+        <p>6 Question Types • Click Listen for pronunciation or Show Answer for explanations.</p>
+        <div class="btn-group" id="catFilterBar" style="margin:12px 0;">${filterBtns}</div>
+        ${cards}
+      </div>
+    `;
+
+    root.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => {
+      state.catFilter = Number(b.dataset.cat);
+      render();
+    }));
+    root.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => {
+      const idx = b.dataset.toggle;
+      const box = document.getElementById('ans-' + idx);
+      const open = box.classList.toggle('open');
+      b.textContent = open ? 'Hide Answer' : 'Show Answer';
+    }));
+    root.querySelectorAll('[data-pspeak]').forEach(b => b.addEventListener('click', () => {
+      const idx = Number(b.dataset.pspeak);
+      speakText(filtered[idx].a, langObj.tts);
+    }));
+  }
+
+  function startQuiz() {
+    const pool = DATA[state.lang].practice.filter(item => state.quizScope === 'all' || item.mod === state.mod);
+    const items = [];
+    for (let i = 0; i < state.quizLen; i++) {
+      items.push(pool[i % pool.length]);
+    }
+    // simple shuffle
+    items.sort(() => Math.random() - 0.5);
+    state.quizItems = items;
+    state.quizIdx = 0;
+    state.quizScore = 0;
+    state.quizActive = true;
+    state.quizAnswered = false;
+    logUsage('quiz_start', `${LANGS[state.lang].name} (${state.quizLen} Qs)`);
+    render();
+  }
+
+  function renderQuiz(root) {
+    const langObj = LANGS[state.lang];
+    if (!state.quizActive) {
+      root.innerHTML = `
+        <div class="card">
+          <h2>${langObj.name} Seeded Quiz</h2>
+          <p>Choose your scope and question count, then click Start Quiz.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin:14px 0;align-items:center;">
+            <label>Scope:
+              <select id="qScope">
+                <option value="mod" ${state.quizScope === 'mod' ? 'selected' : ''}>Module ${state.mod + 1}</option>
+                <option value="all" ${state.quizScope === 'all' ? 'selected' : ''}>All Modules</option>
+              </select>
+            </label>
+            <label>Length:
+              <select id="qLen">
+                <option value="10" ${state.quizLen === 10 ? 'selected' : ''}>10 Questions</option>
+                <option value="20" ${state.quizLen === 20 ? 'selected' : ''}>20 Questions</option>
+                <option value="25" ${state.quizLen === 25 ? 'selected' : ''}>25 Questions</option>
+                <option value="30" ${state.quizLen === 30 ? 'selected' : ''}>30 Questions</option>
+              </select>
+            </label>
+            <button class="btn-primary" id="startQuizBtn">Start Quiz</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('qScope').addEventListener('change', e => { state.quizScope = e.target.value; });
+      document.getElementById('qLen').addEventListener('change', e => { state.quizLen = Number(e.target.value); });
+      document.getElementById('startQuizBtn').addEventListener('click', startQuiz);
+      return;
+    }
+
+    if (state.quizIdx >= state.quizItems.length) {
+      const pct = Math.round((state.quizScore / state.quizItems.length) * 100);
+      logUsage('quiz_complete', `${LANGS[state.lang].name}: ${state.quizScore}/${state.quizItems.length}`);
+      root.innerHTML = `
+        <div class="card">
+          <h2>Quiz Complete!</h2>
+          <p style="font-size:1.1rem;color:var(--text);"><b>Score:</b> ${state.quizScore} / ${state.quizItems.length} (${pct}%)</p>
+          <div class="btn-group" style="margin-top:12px;">
+            <button class="btn-primary" id="retryQuizBtn">New Seed / Retry</button>
+            <button class="btn-ghost" id="exitQuizBtn">Back to Setup</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('retryQuizBtn').addEventListener('click', startQuiz);
+      document.getElementById('exitQuizBtn').addEventListener('click', () => { state.quizActive = false; render(); });
+      return;
+    }
+
+    const q = state.quizItems[state.quizIdx];
+    const progress = Math.round(((state.quizIdx) / state.quizItems.length) * 100);
+    const accentHtml = langObj.accents.map(ch => `<button type="button" class="accent-btn" data-acc="${ch}">${ch}</button>`).join('');
+
+    root.innerHTML = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="tag">${CATS[q.cat]}</span>
+          <span style="font-size:0.85rem;color:var(--muted);">Question ${state.quizIdx + 1} of ${state.quizItems.length}</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${progress}%;"></div></div>
+        <h3 style="margin-top:10px;">${q.q}</h3>
+        <div class="accent-bar">${accentHtml}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <input type="text" id="quizAnsInput" placeholder="Type your answer..." style="flex:1;min-width:220px;" />
+          <button class="btn-primary" id="checkQuizBtn">Check</button>
+          <button class="btn-ghost" id="nextQuizBtn" style="display:none;">Next</button>
+        </div>
+        <div id="quizFeedback"></div>
+      </div>
+    `;
+
+    const input = document.getElementById('quizAnsInput');
+    root.querySelectorAll('[data-acc]').forEach(b => b.addEventListener('click', () => {
+      input.value += b.dataset.acc;
+      input.focus();
+    }));
+
+    document.getElementById('checkQuizBtn').addEventListener('click', () => {
+      if (state.quizAnswered) return;
+      state.quizAnswered = true;
+      const userVal = input.value.trim().toLowerCase().replace(/[.!?。]/g, '');
+      const corrVal = q.a.trim().toLowerCase().replace(/[.!?。]/g, '');
+      const fb = document.getElementById('quizFeedback');
+      if (userVal && userVal === corrVal) {
+        state.quizScore++;
+        fb.innerHTML = `<div class="feedback-ok">Correct! ${q.exp}</div>`;
+      } else {
+        fb.innerHTML = `<div class="feedback-bad">Correct answer: <b>${q.a}</b> — ${q.exp}</div>`;
+      }
+      document.getElementById('nextQuizBtn').style.display = 'inline-block';
+    });
+
+    document.getElementById('nextQuizBtn').addEventListener('click', () => {
+      state.quizIdx++;
+      state.quizAnswered = false;
+      render();
+    });
+  }
+
+  function renderLab(root) {
+    const langObj = LANGS[state.lang];
+    const labs = DATA[state.lang].labs || [];
+    if (!labs.length) {
+      root.innerHTML = `
+        <div class="card">
+          <span class="tag">${langObj.name} Lab</span>
+          <h2 style="margin-top:8px;">Coming Soon</h2>
+          <p>The ${langObj.name} Lab module is being prepared. You can continue using Study Notes, Practice Bank, Quizzes, and the Past Papers Vault below.</p>
+        </div>
+      `;
+      return;
+    }
+
+    const refsHtml = (DATA[state.lang].refs || []).length ? `
+      <div class="card">
+        <h3>Textbooks & Reference Books</h3>
+        <ul style="margin:6px 0 0;padding-left:20px;color:var(--muted);font-size:0.9rem;">
+          ${DATA[state.lang].refs.map(r => `<li style="margin-bottom:4px;">${r}</li>`).join('')}
+        </ul>
+      </div>
+    ` : '';
+
+    root.innerHTML = labs.map(l => `
+      <div class="card">
+        <span class="tag">${langObj.name} Lab</span>
+        <h3 style="margin-top:8px;">${l.title}</h3>
+        <p>${l.text}</p>
+      </div>
+    `).join('') + refsHtml;
+  }
+
+  function render() {
+    renderBars();
+    const root = document.getElementById('appRoot');
+    try {
+      if (state.mode === 1) {
+        renderLab(root);
+      } else if (state.sub === 0) {
+        renderNotes(root);
+      } else if (state.sub === 1) {
+        renderPractice(root);
+      } else {
+        renderQuiz(root);
+      }
+    } catch (err) {
+      root.innerHTML = `<div class="card"><p style="color:var(--bad);">Something went wrong rendering this view.</p></div>`;
+    }
+  }
+
+  // ---- Past Papers Vault Logic ----
+  function loadPapers(langIdx) {
+    const langName = LANGS[langIdx].name;
+    const list = document.getElementById('papersList');
+    if (!API_URL || API_URL.includes('YOUR_APPS_SCRIPT_URL')) {
+      list.innerHTML = `<div style="color:var(--muted);font-size:0.9rem;">To enable live uploads & browsing for <b>${langName}</b>, paste your deployed Google Apps Script Web App URL into <code>API_URL</code> inside <code>index.html</code>.</div>`;
+      return;
+    }
+    list.innerHTML = `<div style="color:var(--muted);font-size:0.9rem;">Loading ${langName} papers...</div>`;
+    fetch(API_URL + '?lang=' + encodeURIComponent(langName))
+      .then(r => r.json())
+      .then(data => {
+        if (!data.papers || !data.papers.length) {
+          list.innerHTML = `<div style="color:var(--muted);font-size:0.9rem;">No ${langName} papers uploaded yet. Be the first to share one!</div>`;
+          return;
+        }
+        list.innerHTML = data.papers.map(p => `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:#fff;">
+            <div>
+              <strong>${p.type} · ${p.slotOrYear}</strong>
+              <div style="font-size:0.82rem;color:var(--muted);">${p.fileName} — uploaded by ${p.uploadedBy}</div>
+            </div>
+            <a href="${p.url}" target="_blank" rel="noopener" class="pill active" style="text-decoration:none;font-size:0.82rem;">Open</a>
+          </div>
+        `).join('');
+      })
+      .catch(() => {
+        list.innerHTML = `<div style="color:var(--bad);font-size:0.9rem;">Unable to load ${langName} papers right now (you may be offline).</div>`;
+      });
+  }
+
+  // ---- Event Listeners ----
+  document.getElementById('langBar').addEventListener('click', e => {
+    const b = e.target.closest('[data-lang]');
+    if (!b) return;
+    state.lang = Number(b.dataset.lang);
+    state.catFilter = -1;
+    state.quizActive = false;
+    logUsage('switch_language', LANGS[state.lang].name);
+    render();
+  });
+
+  document.getElementById('modeBar').addEventListener('click', e => {
+    const b = e.target.closest('[data-mode]');
+    if (!b) return;
+    state.mode = Number(b.dataset.mode);
+    render();
+  });
+
+  document.getElementById('subBar').addEventListener('click', e => {
+    const b = e.target.closest('[data-sub]');
+    if (!b) return;
+    state.sub = Number(b.dataset.sub);
+    state.quizActive = false;
+    render();
+  });
+
+  document.getElementById('modBar').addEventListener('click', e => {
+    const b = e.target.closest('[data-mod]');
+    if (!b) return;
+    state.mod = Number(b.dataset.mod);
+    state.catFilter = -1;
+    state.quizActive = false;
+    render();
+  });
+
+  document.getElementById('paperLangTabs').addEventListener('click', e => {
+    const b = e.target.closest('[data-plang]');
+    if (!b) return;
+    state.paperLang = Number(b.dataset.plang);
+    document.querySelectorAll('#paperLangTabs .pill').forEach(p => p.classList.toggle('active', Number(p.dataset.plang) === state.paperLang));
+    document.getElementById('paperUploadBtn').textContent = 'Upload to ' + LANGS[state.paperLang].name;
+    loadPapers(state.paperLang);
+  });
+
+  document.getElementById('paperUploadForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const status = document.getElementById('paperStatus');
+    const langName = LANGS[state.paperLang].name;
+    const file = document.getElementById('paperFile').files[0];
+    if (!file) return;
+
+    if (!API_URL || API_URL.includes('YOUR_APPS_SCRIPT_URL')) {
+      status.textContent = 'Please configure API_URL with your Google Apps Script Web App URL first.';
+      return;
+    }
+
+    const uploader = document.getElementById('paperUploader').value.trim();
+    safeSet('polygo_user_name', uploader);
+    renderHeaderProfile();
+
+    status.textContent = 'Uploading to ' + langName + '...';
+    const reader = new FileReader();
+    reader.onload = () => {
+      const base64 = reader.result.split(',')[1];
+      fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          kind: 'upload',
+          language: langName,
+          paperType: document.getElementById('paperType').value,
+          slotOrYear: document.getElementById('paperSlot').value.trim(),
+          uploadedBy: uploader,
+          fileName: file.name,
+          mimeType: file.type,
+          fileBase64: base64
+        })
+      })
+      .then(() => {
+        status.textContent = 'Uploaded successfully to ' + langName + '!';
+        e.target.reset();
+        loadPapers(state.paperLang);
+        logUsage('upload_paper', langName + ' — ' + file.name);
+      })
+      .catch(() => {
+        status.textContent = 'Upload failed. Check your connection and Apps Script URL.';
+      });
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Profile Modal
+  const modal = document.getElementById('profileModal');
+  document.getElementById('openProfileBtn').addEventListener('click', () => {
+    document.getElementById('profName').value = safeGet('polygo_user_name', '');
+    document.getElementById('profReg').value = safeGet('polygo_user_reg', '');
+    modal.classList.add('open');
+  });
+  document.getElementById('closeProfileBtn').addEventListener('click', () => modal.classList.remove('open'));
+  document.getElementById('saveProfileBtn').addEventListener('click', () => {
+    const n = document.getElementById('profName').value.trim() || 'Guest';
+    const r = document.getElementById('profReg').value.trim() || '-';
+    safeSet('polygo_user_name', n);
+    safeSet('polygo_user_reg', r);
+    renderHeaderProfile();
+    modal.classList.remove('open');
+    logUsage('profile_save', n + ' (' + r + ')');
+  });
+
+  // Init
+  renderHeaderProfile();
+  render();
+  loadPapers(state.paperLang);
+  logUsage('app_open', new Date().toLocaleString());
+})();
+</script>
+</body>
+</html>

@@ -20,6 +20,8 @@
       --accent-soft: #eef2ff;
       --ok: #15803d;
       --ok-bg: #dcfce7;
+      --mod: #b45309;
+      --mod-bg: #fef3c7;
       --bad: #b91c1c;
       --bad-bg: #fee2e2;
       --warn-bg: #fffbeb;
@@ -32,7 +34,7 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.58;
     }
     header {
       background: var(--surface);
@@ -42,7 +44,7 @@
       z-index: 30;
     }
     .hdr-inner {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 12px 16px;
       display: flex;
@@ -70,35 +72,56 @@
       font-weight: 800;
     }
     .wrap {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 18px 16px 60px;
+      padding: 18px 16px 64px;
     }
-    .bar-card {
+    .nav-shell {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px 14px;
-      margin-bottom: 14px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 2px rgba(15,23,42,.03);
+    }
+    .nav-row {
+      padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-row:last-child { border-bottom: none; }
+    .nav-row.subtle { background: #fafbfe; }
+    .select-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    select, input[type="text"] {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
     }
     .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
-    button {
-      font-family: inherit;
-      cursor: pointer;
-    }
+    button { font-family: inherit; cursor: pointer; }
     .pill {
-      padding: 8px 14px;
+      padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       transition: 0.15s ease;
     }
     .pill:hover { border-color: var(--accent); color: var(--accent); }
@@ -120,22 +143,24 @@
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 7px 12px;
-      border-radius: 10px;
+      padding: 6px 12px;
+      border-radius: 9px;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 20px;
       margin-bottom: 14px;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
-    h2 { margin: 0 0 8px; font-size: 1.25rem; }
-    h3 { margin: 16px 0 8px; font-size: 1.02rem; color: var(--text); }
+    h2 { margin: 0 0 8px; font-size: 1.28rem; }
+    h3 { margin: 18px 0 8px; font-size: 1.02rem; color: var(--text); }
     p { margin: 6px 0; color: var(--muted); }
+    ul.clean { margin: 6px 0 10px; padding-left: 20px; color: var(--muted); }
+    ul.clean li { margin-bottom: 5px; }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -157,10 +182,25 @@
       margin: 12px 0;
       font-size: 0.92rem;
     }
-    .grid-2 {
+    .wvr-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .wvr-bad {
+      background: var(--bad-bg);
+      color: var(--bad);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+    .wvr-ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
     }
     .q-card {
       border: 1px solid var(--border);
@@ -173,12 +213,22 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 6px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--accent);
     }
+    .diff {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .diff-Easy { background: var(--ok-bg); color: var(--ok); }
+    .diff-Moderate { background: var(--mod-bg); color: var(--mod); }
+    .diff-Hard { background: var(--bad-bg); color: var(--bad); }
     .ans-box {
       margin-top: 8px;
       padding: 10px 12px;
@@ -188,12 +238,7 @@
       display: none;
     }
     .ans-box.open { display: block; }
-    .accent-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 8px 0 12px;
-    }
+    .accent-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
     .accent-btn {
       padding: 4px 10px;
       border-radius: 8px;
@@ -201,14 +246,6 @@
       background: var(--bg);
       font-weight: 700;
       font-size: 0.9rem;
-    }
-    input[type="text"], select {
-      padding: 9px 11px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      background: #fff;
     }
     .feedback-ok {
       background: var(--ok-bg);
@@ -228,6 +265,24 @@
       font-weight: 600;
       font-size: 0.9rem;
     }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.2s ease; }
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -246,28 +301,6 @@
       max-width: 380px;
       border: 1px solid var(--border);
     }
-    .tag {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: var(--bg);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 10px 0;
-    }
-    .progress-fill {
-      height: 100%;
-      background: var(--accent);
-      transition: width 0.2s ease;
-    }
   </style>
 </head>
 <body>
@@ -283,39 +316,36 @@
 </header>
 
 <main class="wrap">
-  <!-- Top Language Selector -->
-  <section class="bar-card" aria-label="Select Language">
-    <strong style="font-size:0.9rem;color:var(--muted);">Select Language:</strong>
-    <div class="btn-group" id="langBar">
-      <button class="pill active" data-lang="0">Spanish</button>
-      <button class="pill" data-lang="1">French</button>
-      <button class="pill" data-lang="2">German</button>
-      <button class="pill" data-lang="3">Japanese</button>
+  <!-- Unified Compact Navigation Shell -->
+  <section class="nav-shell" aria-label="Course Navigation">
+    <div class="nav-row">
+      <label class="select-label" for="langSelect">
+        Language:
+        <select id="langSelect">
+          <option value="0">Spanish</option>
+          <option value="1">French</option>
+          <option value="2">German</option>
+          <option value="3">Japanese</option>
+        </select>
+      </label>
+      <div class="btn-group" id="modeBar">
+        <button class="pill active" data-mode="0">Theory</button>
+        <button class="pill" data-mode="1">Lab</button>
+      </div>
     </div>
-  </section>
-
-  <!-- Theory | Lab Bar -->
-  <section class="bar-card">
-    <div class="btn-group" id="modeBar">
-      <button class="pill active" data-mode="0">Theory</button>
-      <button class="pill" data-mode="1">Lab</button>
-    </div>
-    <div class="btn-group" id="subBar">
-      <button class="pill active" data-sub="0">Study Notes</button>
-      <button class="pill" data-sub="1">Practice Bank</button>
-      <button class="pill" data-sub="2">Quiz</button>
-    </div>
-  </section>
-
-  <!-- Modules 1-5 Bar (visible in Theory mode) -->
-  <section class="bar-card" id="modBarWrap">
-    <strong style="font-size:0.9rem;color:var(--muted);">Modules:</strong>
-    <div class="btn-group" id="modBar">
-      <button class="pill active" data-mod="0">Mod 1</button>
-      <button class="pill" data-mod="1">Mod 2</button>
-      <button class="pill" data-mod="2">Mod 3</button>
-      <button class="pill" data-mod="3">Mod 4</button>
-      <button class="pill" data-mod="4">Mod 5</button>
+    <div class="nav-row subtle" id="theoryControls">
+      <div class="btn-group" id="subBar">
+        <button class="pill active" data-sub="0">Study Notes</button>
+        <button class="pill" data-sub="1">Practice Bank</button>
+        <button class="pill" data-sub="2">Quiz</button>
+      </div>
+      <div class="btn-group" id="modBar">
+        <button class="pill active" data-mod="0">Mod 1</button>
+        <button class="pill" data-mod="1">Mod 2</button>
+        <button class="pill" data-mod="2">Mod 3</button>
+        <button class="pill" data-mod="3">Mod 4</button>
+        <button class="pill" data-mod="4">Mod 5</button>
+      </div>
     </div>
   </section>
 
@@ -336,7 +366,6 @@
         <button class="pill" data-plang="3">Japanese</button>
       </div>
     </div>
-
     <form id="paperUploadForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;background:var(--bg);padding:14px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;">
       <select id="paperType" required>
         <option value="CAT-1">CAT-1</option>
@@ -350,7 +379,6 @@
       <input id="paperFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" required style="background:#fff;padding:6px;border:1px solid #cbd5e1;border-radius:10px;" />
       <button type="submit" class="btn-primary" id="paperUploadBtn">Upload to Spanish</button>
     </form>
-
     <div id="paperStatus" style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;"></div>
     <div id="papersList" style="display:grid;gap:10px;"></div>
   </section>
@@ -376,116 +404,205 @@
 (() => {
   'use strict';
 
-  // ---- Config ----
   const API_URL = 'YOUR_APPS_SCRIPT_URL'; // Paste your Google Apps Script Web App URL here
   const LANGS = [
-    { key: 'es', name: 'Spanish', tts: 'es-ES', accents: ['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü', '¿', '¡'] },
-    { key: 'fr', name: 'French', tts: 'fr-FR', accents: ['é', 'è', 'ê', 'ë', 'à', 'â', 'ç', 'î', 'ï', 'ô', 'ù', 'û', 'œ'] },
-    { key: 'de', name: 'German', tts: 'de-DE', accents: ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'] },
-    { key: 'ja', name: 'Japanese', tts: 'ja-JP', accents: ['は', 'が', 'を', 'に', 'で', 'へ', 'の', 'と', 'から', 'まで'] }
+    { key: 'es', name: 'Spanish', tts: 'es-ES', accents: ['á','é','í','ó','ú','ñ','ü','¿','¡'] },
+    { key: 'fr', name: 'French', tts: 'fr-FR', accents: ['é','è','ê','ë','à','â','ç','î','ï','ô','ù','û','œ'] },
+    { key: 'de', name: 'German', tts: 'de-DE', accents: ['ä','ö','ü','ß','Ä','Ö','Ü'] },
+    { key: 'ja', name: 'Japanese', tts: 'ja-JP', accents: ['は','が','を','に','で','へ','の','と','から','まで'] }
   ];
   const CATS = ['Vocabulary', 'Fill in the Blanks', 'Translation', 'Error Correction', 'Grammar / Particles', 'Sentence Building'];
+  const DIFFS = ['Easy', 'Moderate', 'Hard'];
 
-  // ---- Safe Storage with In-Memory Fallback ----
   const memStore = {};
-  function safeGet(k, fallback = '') {
-    try { return window.localStorage.getItem(k) ?? fallback; } catch { return memStore[k] ?? fallback; }
-  }
-  function safeSet(k, v) {
-    try { window.localStorage.setItem(k, v); } catch { memStore[k] = String(v); }
-  }
+  const safeGet = (k, fb = '') => { try { return localStorage.getItem(k) ?? fb; } catch { return memStore[k] ?? fb; } };
+  const safeSet = (k, v) => { try { localStorage.setItem(k, v); } catch { memStore[k] = String(v); } };
 
-  // ---- Service Worker Registration (PWA) ----
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 
-  // ---- Usage Tracking ----
   function logUsage(action, details) {
     if (!API_URL || API_URL.includes('YOUR_APPS_SCRIPT_URL')) return;
-    const payload = {
-      kind: 'log',
-      name: safeGet('polygo_user_name', 'Guest'),
-      regNo: safeGet('polygo_user_reg', '-'),
-      action,
-      language: LANGS[state.lang].name,
-      details: details || ''
-    };
     try {
       fetch(API_URL, {
-        method: 'POST',
-        mode: 'no-cors',
+        method: 'POST', mode: 'no-cors',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({
+          kind: 'log', name: safeGet('polygo_user_name', 'Guest'),
+          regNo: safeGet('polygo_user_reg', '-'), action,
+          language: LANGS[state.lang].name, details: details || ''
+        })
       }).catch(() => {});
     } catch {}
   }
 
-  // ---- Text-to-Speech ----
   function speakText(text, langCode) {
     try {
       if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
+      speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = langCode;
-      window.speechSynthesis.speak(u);
+      speechSynthesis.speak(u);
     } catch {}
   }
 
-  // ---- Curriculum Data (Modules 1–5 Study Notes + Practice + Labs) ----
+  // ---- Rich Curriculum Data ----
   const DATA = [
     // 0: SPANISH
     {
       modules: [
         {
-          title: 'Module 1: Greetings, Alphabet & Introductions',
-          guide: 'Spanish is almost completely phonetic: every letter is pronounced consistently. Nouns have gender (masculine <b>el</b>, feminine <b>la</b>).',
-          rows: [['Hola / Buenos días', 'Hello / Good morning'], ['¿Cómo te llamas?', 'What is your name?'], ['Me llamo...', 'My name is...'], ['Mucho gusto', 'Nice to meet you']],
-          exceptions: '<b>H</b> is always silent (<i>hola</i> → "ola"). <b>Ll</b> sounds like "y". <b>Ñ</b> sounds like "ny" in canyon.',
-          tricky: '<b>¿Cómo estás?</b> (informal) vs. <b>¿Cómo está usted?</b> (formal/respectful).'
+          title: 'Module 1: Greetings, Alphabet, Pronunciation & Introductions',
+          guide: 'Spanish is one of the most phonetic languages in the world—almost every letter maps to one consistent sound. Nouns carry grammatical gender: masculine (<b>el / un</b>, usually ending in -o) and feminine (<b>la / una</b>, usually ending in -a).',
+          bullets: [
+            '<b>Vowels:</b> Always short and crisp: a (ah), e (eh), i (ee), o (oh), u (oo).',
+            '<b>Subject Pronouns:</b> yo (I), tú (you informal), él/ella/usted (he/she/you formal), nosotros (we), vosotros (you all - Spain), ellos/ellas/ustedes (they/you all).',
+            '<b>Formal vs. Informal:</b> Use <i>tú</i> with friends/classmates; use <i>usted</i> with professors, elders, and strangers.'
+          ],
+          rows: [
+            ['¡Hola! / Buenos días', 'Hello! / Good morning'],
+            ['Buenas tardes / Buenas noches', 'Good afternoon / Good evening & night'],
+            ['¿Cómo te llamas? / Me llamo...', 'What is your name? / My name is...'],
+            ['¿De dónde eres? / Soy de India', 'Where are you from? / I am from India'],
+            ['Mucho gusto / Igualmente', 'Nice to meet you / Likewise'],
+            ['Por favor / Muchas gracias / De nada', 'Please / Thank you very much / You’re welcome']
+          ],
+          wrong: 'Me llamo es Carlos. / Yo soy bueno (when asked how you are).',
+          right: 'Me llamo Carlos. (My name is Carlos.) / Estoy bien, gracias. (I am well.)',
+          exceptions: '<b>H</b> is always silent (<i>hola</i> → "ola"). <b>J</b> sounds like a strong English "h" (<i>José</i>). <b>Ñ</b> sounds like "ny" in canyon. Words ending in <i>-ma</i> (<i>el problema, el tema</i>) are often masculine!',
+          tricky: '<b>¿Cómo estás?</b> (How are you — temporary state, uses <i>estar</i>) vs. <b>¿Cómo eres?</b> (What are you like — personality, uses <i>ser</i>).'
         },
         {
-          title: 'Module 2: Ser vs. Estar, Family & Numbers',
-          guide: 'Both <b>ser</b> and <b>estar</b> mean "to be". Use <b>DOCTOR</b> for <i>ser</i> (permanent traits/identity) and <b>PLACE</b> for <i>estar</i> (location/temporary states).',
-          rows: [['Soy estudiante', 'I am a student (ser)'], ['Estoy cansado', 'I am tired (estar)'], ['La madre / El padre', 'Mother / Father'], ['Tengo 20 años', 'I am 20 years old']],
-          exceptions: 'Age uses <b>tener</b> ("to have"), never <i>ser</i>. Do not say <i>*Soy 20 años</i>.',
-          tricky: '<i>La manzana es verde</i> (it is a green variety) vs. <i>La manzana está verde</i> (it is unripe).'
+          title: 'Module 2: Ser vs. Estar, Family, Numbers & Possessives',
+          guide: 'Spanish has two verbs for "to be": <b>ser</b> and <b>estar</b>. Memorize <b>DOCTOR</b> for <i>ser</i> (Description, Occupation, Characteristic, Time, Origin, Relationship) and <b>PLACE</b> for <i>estar</i> (Position, Location, Action, Condition, Emotion).',
+          bullets: [
+            '<b>Ser (present):</b> soy, eres, es, somos, sois, son.',
+            '<b>Estar (present):</b> estoy, estás, está, estamos, estáis, están.',
+            '<b>Tener (to have):</b> tengo, tienes, tiene, tenemos, tenéis, tienen. Used for age, hunger, thirst, and cold.',
+            '<b>Possessives:</b> mi/mis (my), tu/tus (your), su/sus (his/her/their/formal your), nuestro/a/os/as (our).'
+          ],
+          rows: [
+            ['Soy estudiante de ingeniería', 'I am an engineering student (occupation → ser)'],
+            ['Estoy en la biblioteca', 'I am in the library (location → estar)'],
+            ['Tengo veinte años', 'I am 20 years old (tener, NOT ser)'],
+            ['Mi hermano menor / mayor', 'My younger / older brother'],
+            ['¿Cuántos años tienes?', 'How old are you?'],
+            ['Hay cuatro personas en mi familia', 'There are 4 people in my family']
+          ],
+          wrong: 'Yo soy 20 años. / Madrid está la capital. / Estoy un estudiante.',
+          right: 'Tengo 20 años. / Madrid es la capital. / Soy estudiante (drop "un" before profession).',
+          exceptions: 'When saying your profession without an adjective, omit <b>un/una</b> (<i>Soy ingeniero</i>). Add it only with an adjective (<i>Soy un buen ingeniero</i>).',
+          tricky: '<i>La manzana es verde</i> (green variety) vs. <i>La manzana está verde</i> (unripe). <i>Él es listo</i> (smart) vs. <i>Él está listo</i> (ready).'
         },
         {
-          title: 'Module 3: Food, Articles & Gustar',
-          guide: '<b>Gustar</b> literally means "to be pleasing to". The thing you like is the grammatical subject.',
-          rows: [['Me gusta el café', 'I like coffee (singular)'], ['Me gustan las tapas', 'I like tapas (plural)'], ['La cuenta, por favor', 'The bill, please'], ['Quiero agua', 'I want water']],
-          exceptions: 'Use <b>gusta</b> for singular nouns AND infinitive verbs; use <b>gustan</b> for plural nouns.',
-          tricky: '<i>El agua</i> is feminine even though it uses <i>el</i> to avoid double "a" sounds.'
+          title: 'Module 3: Food, Articles, Colors & the Verb Gustar',
+          guide: '<b>Gustar</b> does not conjugate to match "I/you"—it literally means "to be pleasing to". The item liked is the subject, so use <b>gusta</b> (singular noun or infinitive verb) and <b>gustan</b> (plural noun).',
+          bullets: [
+            '<b>Indirect Object Pronouns:</b> me (to me), te (to you), le (to him/her/usted), nos (to us), os (to you all), les (to them).',
+            '<b>Definite Articles:</b> el, la, los, las. <b>Indefinite:</b> un, una, unos, unas.',
+            '<b>Adjective Agreement:</b> Adjectives usually follow the noun and match gender/number (<i>la casa blanca, los libros negros</i>).'
+          ],
+          rows: [
+            ['Me gusta el café con leche', 'I like coffee with milk (singular)'],
+            ['Me gustan las verduras', 'I like vegetables (plural)'],
+            ['Me gusta nadar y leer', 'I like to swim and read (verbs → gusta)'],
+            ['Quisiera una mesa para dos', 'I would like a table for two'],
+            ['La cuenta, por favor', 'The bill, please'],
+            ['¡Buen provecho!', 'Enjoy your meal!']
+          ],
+          wrong: 'Yo gusto el café. / Me gusta los tacos.',
+          right: 'Me gusta el café. / Me gustan los tacos.',
+          exceptions: 'Feminine nouns starting with a stressed <b>a-/ha-</b> take <b>el</b> in the singular (<i>el agua fría, el águila</i>), though they remain feminine with adjectives and in the plural (<i>las aguas</i>).',
+          tricky: 'Use <b>A mí también</b> (me too) after a positive statement, and <b>A mí tampoco</b> (me neither) after a negative statement.'
         },
         {
-          title: 'Module 4: Time, Days & Daily Routine',
-          guide: 'Tell time with <b>Es la una</b> (1:00) and <b>Son las + hour</b> (2:00–12:00). Reflexive verbs describe daily routines (<i>me despierto, me ducho</i>).',
-          rows: [['Es la una y media', 'It is 1:30'], ['Son las ocho', 'It is 8:00'], ['Me levanto a las 7', 'I wake up at 7'], ['Los lunes', 'On Mondays']],
-          exceptions: 'Days of the week and months are <b>not</b> capitalized in Spanish.',
-          tricky: 'Use <b>el lunes</b> for "on Monday", not <i>*en lunes</i>.'
+          title: 'Module 4: Time, Days, Months & Daily Routine',
+          guide: 'Tell time using <b>Es la una</b> (1:00–1:59) and <b>Son las + hour</b> (2:00–12:59). Add minutes with <b>y</b> up to :30, and subtract from the next hour with <b>menos</b> after :30. Daily routines rely heavily on reflexive verbs (<i>-se</i>).',
+          bullets: [
+            '<b>Reflexive Pronouns:</b> me, te, se, nos, os, se placed before the conjugated verb.',
+            '<b>Key Routine Verbs:</b> despertarse (wake up), levantarse (get up), ducharse (shower), desayunar (eat breakfast), acostarse (go to bed).',
+            '<b>Days & Months:</b> lunes, martes, miércoles, jueves, viernes, sábado, domingo — all lowercase!'
+          ],
+          rows: [
+            ['Es la una y cuarto', 'It is 1:15'],
+            ['Son las ocho y media', 'It is 8:30'],
+            ['Son las nueve menos diez', 'It is 8:50 (ten till nine)'],
+            ['Me levanto a las seis', 'I get up at six'],
+            ['Los lunes tengo clase', 'On Mondays I have class'],
+            ['Por la mañana / tarde / noche', 'In the morning / afternoon / night']
+          ],
+          wrong: 'Son las una. / En lunes voy a clase. / Voy a el cine.',
+          right: 'Es la una. / El lunes voy a clase. / Voy al cine (a + el = al).',
+          exceptions: 'Contractions are mandatory: <b>a + el = al</b> and <b>de + el = del</b>. Never capitalize days of the week or months.',
+          tricky: '<b>De la mañana/tarde/noche</b> pairs with a specific hour (<i>a las 7 de la mañana</i>), while <b>por la mañana</b> means "in the morning" generally.'
         },
         {
-          title: 'Module 5: Demonstratives & Question Words',
-          guide: 'Spanish has three distances: <b>este</b> (this), <b>ese</b> (that), <b>aquel</b> (that over there). Question words always carry an accent mark.',
-          rows: [['¿Qué? / ¿Cuál?', 'What? / Which?'], ['¿Dónde? / ¿Cuándo?', 'Where? / When?'], ['¿Quién? / ¿Cuánto?', 'Who? / How much?'], ['Este libro', 'This book']],
-          exceptions: 'Use <b>¿Cuál es...?</b> when asking for a name, number, or choice before <i>ser</i>.',
-          tricky: '<b>Por qué</b> (why, two words + accent) vs. <b>porque</b> (because, one word).'
+          title: 'Module 5: Demonstratives, Prepositions & Question Words',
+          guide: 'Spanish tracks three distances for demonstratives: <b>este/a/os/as</b> (this/these, near speaker), <b>ese/a/os/as</b> (that/those, near listener), and <b>aquel/aquella/aquellos/aquellas</b> (that/those far away).',
+          bullets: [
+            '<b>All Interrogatives Take Accents:</b> ¿Qué? (what), ¿Cuál? (which), ¿Quién? (who), ¿Dónde? (where), ¿Cuándo? (when), ¿Por qué? (why), ¿Cómo? (how), ¿Cuánto/a? (how much/many).',
+            '<b>Prepositions of Place:</b> encima de (on top of), debajo de (under), delante de (in front of), detrás de (behind), al lado de (next to).'
+          ],
+          rows: [
+            ['Este libro es interesante', 'This book is interesting'],
+            ['Esa silla es cómoda', 'That chair (near you) is comfortable'],
+            ['Aquel edificio es alto', 'That building over there is tall'],
+            ['¿Cuál es tu número?', 'What is your number? (selection → cuál)'],
+            ['¿Por qué estudias español?', 'Why do you study Spanish?'],
+            ['Porque me gusta viajar', 'Because I like to travel']
+          ],
+          wrong: '¿Qué es tu nombre? / Porque estudias español?',
+          right: '¿Cuál es tu nombre? (or ¿Cómo te llamas?) / ¿Por qué estudias español?',
+          exceptions: 'Do not confuse <b>por qué</b> (why, two words + accent), <b>porque</b> (because, one word), and <b>el porqué</b> (the reason).',
+          tricky: '<b>¿Adónde?</b> means "to where" (motion), whereas <b>¿Dónde?</b> means "where" (location).'
         }
       ],
       practice: [
-        { cat: 0, mod: 0, q: 'Translate into Spanish: "Good morning"', a: 'Buenos días', exp: 'Standard morning greeting in Spanish.' },
-        { cat: 1, mod: 0, q: 'Fill in the blank: Yo ___ estudiante. (ser)', a: 'soy', exp: 'First-person singular of ser.' },
-        { cat: 2, mod: 1, q: 'Translate: "I am 19 years old."', a: 'Tengo diecinueve años.', exp: 'Age uses tener + años.' },
-        { cat: 3, mod: 1, q: 'Correct: "Soy en Madrid."', a: 'Estoy en Madrid.', exp: 'Location always uses estar.' },
-        { cat: 4, mod: 2, q: 'Choose: Me ___ (gusta / gustan) los libros.', a: 'gustan', exp: 'Plural noun "los libros" takes gustan.' },
-        { cat: 5, mod: 3, q: 'Build a sentence: (8:00 / es / son / las / ocho)', a: 'Son las ocho.', exp: 'Hours 2–12 use Son las.' },
-        { cat: 0, mod: 4, q: 'What does "¿Dónde?" mean?', a: 'Where?', exp: 'Question words carry a written accent.' }
+        { cat: 0, mod: 0, diff: 'Easy', q: 'Translate into Spanish: "Good morning, how are you?" (informal)', a: 'Buenos días, ¿cómo estás?', exp: 'Standard greeting using estar for condition.' },
+        { cat: 1, mod: 0, diff: 'Easy', q: 'Fill in the blank: Yo ___ estudiante de VIT.', a: 'soy', exp: 'Identity/occupation uses ser.' },
+        { cat: 2, mod: 0, diff: 'Easy', q: 'Translate: "Nice to meet you."', a: 'Mucho gusto', exp: 'Used during first introductions.' },
+        { cat: 3, mod: 0, diff: 'Moderate', q: 'Error Correction: "Me llamo es Ana."', a: 'Me llamo Ana.', exp: 'Never add es after me llamo.' },
+        { cat: 4, mod: 0, diff: 'Moderate', q: 'Choose the formal pronoun for a professor: (tú / usted)', a: 'usted', exp: 'Use usted for respect and elders.' },
+        { cat: 5, mod: 0, diff: 'Hard', q: 'Build a sentence: (de / Soy / India / y / español / estudio)', a: 'Soy de India y estudio español.', exp: 'Origin uses ser + de.' },
+        { cat: 0, mod: 0, diff: 'Hard', q: 'What is the gender of "el problema" and "la mano"?', a: 'el problema is masculine; la mano is feminine', exp: 'Famous gender exceptions.' },
+
+        { cat: 0, mod: 1, diff: 'Easy', q: 'Translate: "older brother" and "younger sister"', a: 'hermano mayor / hermana menor', exp: 'Adjectives mayor/menor follow the noun.' },
+        { cat: 1, mod: 1, diff: 'Easy', q: 'Fill in: Ella ___ veinte años.', a: 'tiene', exp: 'Age always uses tener.' },
+        { cat: 2, mod: 1, diff: 'Moderate', q: 'Translate: "I am in the library."', a: 'Estoy en la biblioteca.', exp: 'Location always uses estar.' },
+        { cat: 3, mod: 1, diff: 'Moderate', q: 'Error Correction: "Yo soy un ingeniero."', a: 'Soy ingeniero.', exp: 'Omit un/una before unmodified professions.' },
+        { cat: 4, mod: 1, diff: 'Moderate', q: 'Choose: Madrid ___ (es / está) en España.', a: 'está', exp: 'Physical location uses estar.' },
+        { cat: 5, mod: 1, diff: 'Hard', q: 'Build: (listo / él / muy / es / pero / está / cansado)', a: 'Él es muy listo pero está cansado.', exp: 'ser listo = smart; estar cansado = tired.' },
+        { cat: 2, mod: 1, diff: 'Hard', q: 'Translate the difference: "es verde" vs "está verde"', a: 'is green (variety) vs. is unripe', exp: 'Classic ser/estar meaning shift.' },
+
+        { cat: 0, mod: 2, diff: 'Easy', q: 'Translate: "The bill, please."', a: 'La cuenta, por favor.', exp: 'Essential café phrase.' },
+        { cat: 1, mod: 2, diff: 'Easy', q: 'Fill in: Me ___ los libros de historia.', a: 'gustan', exp: 'Plural noun takes gustan.' },
+        { cat: 2, mod: 2, diff: 'Moderate', q: 'Translate: "I like to swim and read."', a: 'Me gusta nadar y leer.', exp: 'Infinitive verbs always take singular gusta.' },
+        { cat: 3, mod: 2, diff: 'Moderate', q: 'Error Correction: "Yo gusto el té."', a: 'Me gusta el té.', exp: 'Gustar needs an indirect object pronoun.' },
+        { cat: 4, mod: 2, diff: 'Moderate', q: 'Choose the article: ___ agua fría (el / la)', a: 'el', exp: 'Stressed a- feminine nouns use el in singular.' },
+        { cat: 5, mod: 2, diff: 'Hard', q: 'Build: (tampoco / No / café / el / gusta / me / a mí)', a: 'No me gusta el café; a mí tampoco.', exp: 'Use tampoco for negative agreement.' },
+        { cat: 0, mod: 2, diff: 'Hard', q: 'Translate: "We would like a table for three."', a: 'Quisiera una mesa para tres.', exp: 'Polite restaurant request.' },
+
+        { cat: 0, mod: 3, diff: 'Easy', q: 'How do you say "Monday" and "Wednesday"?', a: 'lunes y miércoles', exp: 'Lowercase in Spanish.' },
+        { cat: 1, mod: 3, diff: 'Easy', q: 'Fill in: ___ la una y media.', a: 'Es', exp: '1:00 uses singular Es la una.' },
+        { cat: 2, mod: 3, diff: 'Moderate', q: 'Translate: "It is 8:50."', a: 'Son las nueve menos diez.', exp: 'Subtract minutes from the next hour.' },
+        { cat: 3, mod: 3, diff: 'Moderate', q: 'Error Correction: "Voy a el cine."', a: 'Voy al cine.', exp: 'Mandatory contraction a + el = al.' },
+        { cat: 4, mod: 3, diff: 'Moderate', q: 'Choose: ___ lunes tengo examen. (En / El)', a: 'El', exp: 'Use el/los for "on Monday(s)".' },
+        { cat: 5, mod: 3, diff: 'Hard', q: 'Build: (a / siete / las / levanto / me)', a: 'Me levanto a las siete.', exp: 'Reflexive pronoun precedes the verb.' },
+        { cat: 2, mod: 3, diff: 'Hard', q: 'Translate: "I go to bed at 11 at night."', a: 'Me acuesto a las once de la noche.', exp: 'Specific hour pairs with de la noche.' },
+
+        { cat: 0, mod: 4, diff: 'Easy', q: 'What do "¿Dónde?" and "¿Cuándo?" mean?', a: 'Where? and When?', exp: 'Core question words.' },
+        { cat: 1, mod: 4, diff: 'Easy', q: 'Fill in: ___ libro es mío. (This)', a: 'Este', exp: 'Masculine singular demonstrative (near).' },
+        { cat: 2, mod: 4, diff: 'Moderate', q: 'Translate: "Why do you study Spanish?"', a: '¿Por qué estudias español?', exp: 'Two words with accent = why.' },
+        { cat: 3, mod: 4, diff: 'Moderate', q: 'Error Correction: "¿Qué es tu número?"', a: '¿Cuál es tu número?', exp: 'Use cuál for choice/info before ser.' },
+        { cat: 4, mod: 4, diff: 'Hard', q: 'Choose: ___ edificio allí lejos es alto. (Este / Aquel)', a: 'Aquel', exp: 'Far from both speaker and listener.' },
+        { cat: 5, mod: 4, diff: 'Hard', q: 'Build: (debajo / gato / el / mesa / de / está / la)', a: 'El gato está debajo de la mesa.', exp: 'Preposition debajo de + location estar.' },
+        { cat: 0, mod: 4, diff: 'Hard', q: 'Distinguish "¿Dónde?" vs "¿Adónde?"', a: 'location (where) vs. motion (to where)', exp: 'Use adónde with verbs of motion like ir.' }
       ],
       labs: [
-        { title: 'Lab 1: Alphabet, Pronunciation & Greetings', text: 'Practice vowels (a, e, i, o, u), rolled r, ñ, and perform a polite 4-line self-introduction dialogue.' },
+        { title: 'Lab 1: Alphabet, Pronunciation & Greetings', text: 'Practice pure vowels (a, e, i, o, u), rolled r, ñ, silent h, and perform a polite 4-line self-introduction dialogue.' },
         { title: 'Lab 2: Listening — Numbers, Time & Dates', text: 'Dictation drills on phone numbers, clock times (y cuarto, y media, menos diez), and birthdays.' },
-        { title: 'Lab 3: Speaking — Family & Campus Life', text: 'Describe 3 family members (name, age, profession) and your favorite room using hay / estar.' },
+        { title: 'Lab 3: Speaking — Family & Campus Life', text: 'Describe 3 family members (name, age with tener, profession without un/una) and your room using hay / estar.' },
         { title: 'Lab 4: Roleplay — Ordering at a Café', text: 'Model dialogue: ordering food/drinks, asking for the bill (La cuenta, por favor), and expressing likes with gustar.' }
       ]
     },
@@ -493,51 +610,152 @@
     {
       modules: [
         {
-          title: 'Module 1: Greetings, Alphabet & Introductions',
-          guide: 'Final consonants are often silent (<i>salut, paris</i>). Use <b>tu</b> with friends and <b>vous</b> formally.',
-          rows: [['Bonjour / Bonsoir', 'Hello / Good evening'], ['Comment vous appelez-vous ?', 'What is your name? (formal)'], ['Je m’appelle...', 'My name is...'], ['Enchanté(e)', 'Nice to meet you']],
-          exceptions: '<b>CaReFuL</b> rule: final C, R, F, L are usually pronounced.',
-          tricky: 'Use <b>de</b> + country/city carefully; watch liaison in <i>vous avez</i> ("voo-zah-vay").'
+          title: 'Module 1: Greetings, Phonetics, Accents & Introductions',
+          guide: 'French spelling is rich in silent final letters and nasal vowels (<i>on, an, in</i>). Accents change both pronunciation and meaning (e.g., <b>ou</b> "or" vs. <b>où</b> "where"). Always use <b>tu</b> with friends and <b>vous</b> formally.',
+          bullets: [
+            '<b>Five Accents:</b> accent aigu (é), accent grave (è, à, ù), circonflexe (ê, â, î, ô, û), tréma (ë, ï), cédille (ç → soft "s" before a/o/u).',
+            '<b>Elision:</b> Drop the final vowel of <i>je, le, la, ne, de</i> before a vowel or silent h (<i>j’aime, l’hôtel</i>).',
+            '<b>Liaison:</b> Pronounce a normally silent final consonant before a vowel (<i>vous avez</i> → "voo-zah-vay").'
+          ],
+          rows: [
+            ['Bonjour / Bonsoir / Salut', 'Hello / Good evening / Hi (informal)'],
+            ['Comment vous appelez-vous ?', 'What is your name? (formal)'],
+            ['Je m’appelle...', 'My name is...'],
+            ['Enchanté(e) / À bientôt', 'Nice to meet you / See you soon'],
+            ['S’il vous plaît / Merci beaucoup', 'Please / Thank you very much'],
+            ['Excusez-moi / Pardon', 'Excuse me / Sorry']
+          ],
+          wrong: 'Je appelle Marc. / Je suis vingt ans.',
+          right: 'Je m’appelle Marc. / J’ai vingt ans.',
+          exceptions: 'The <b>CaReFuL</b> rule: final consonants <b>C, R, F, L</b> are usually pronounced (<i>sac, bonjour, chef, hôtel</i>); most others are silent.',
+          tricky: '<b>Ça va ?</b> works for both the question and the answer (<i>Oui, ça va bien</i>).'
         },
         {
-          title: 'Module 2: Être, Avoir, Family & Numbers',
-          guide: '<b>Être</b> (to be) and <b>avoir</b> (to have) are essential irregular verbs.',
-          rows: [['Je suis étudiant', 'I am a student'], ['J’ai 20 ans', 'I am 20 years old'], ['La mère / Le père', 'Mother / Father'], ['Il y a...', 'There is / There are']],
-          exceptions: 'In negation, <b>un / une / des</b> become <b>de</b> (<i>Je n’ai pas de frère</i>).',
-          tricky: 'French counts 70 as <i>soixante-dix</i> (60+10) and 80 as <i>quatre-vingts</i> (4×20).'
+          title: 'Module 2: Être, Avoir, Family, Numbers & Negation',
+          guide: '<b>Être</b> (to be) and <b>avoir</b> (to have) are the two pillar irregular verbs. Form negation by wrapping <b>ne ... pas</b> around the conjugated verb (<i>Je ne parle pas</i>).',
+          bullets: [
+            '<b>Être:</b> je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont.',
+            '<b>Avoir:</b> j’ai, tu as, il/elle a, nous avons, vous avez, ils/elles ont.',
+            '<b>Numbers 70–99:</b> 70 = <i>soixante-dix</i> (60+10), 80 = <i>quatre-vingts</i> (4×20), 90 = <i>quatre-vingt-dix</i> (4×20+10).'
+          ],
+          rows: [
+            ['Je suis étudiant(e)', 'I am a student'],
+            ['J’ai dix-neuf ans', 'I am 19 years old'],
+            ['Je n’ai pas de frère', 'I do not have a brother'],
+            ['Il y a un parc près d’ici', 'There is a park near here'],
+            ['Voici ma mère et mon père', 'Here are my mother and father'],
+            ['Ma sœur est médecin', 'My sister is a doctor']
+          ],
+          wrong: 'Je n’ai pas des livres. / Je suis un étudiant.',
+          right: 'Je n’ai pas de livres. / Je suis étudiant.',
+          exceptions: 'In negative sentences (except with <i>être</i>), <b>un / une / des</b> change to <b>de / d’</b>.',
+          tricky: '<b>C’est</b> + noun/article (<i>C’est un livre</i>) vs. <b>Il est</b> + adjective/profession without article (<i>Il est grand / Il est ingénieur</i>).'
         },
         {
           title: 'Module 3: Food, Partitive Articles & Preferences',
-          guide: 'Use partitive articles (<b>du, de la, de l’, des</b>) for unspecified quantities of food/drink.',
-          rows: [['Je voudrais du pain', 'I would like some bread'], ['Je bois de l’eau', 'I drink water'], ['J’aime le fromage', 'I like cheese'], ['L’addition, s’il vous plaît', 'The bill, please']],
-          exceptions: 'With verbs of preference (<i>aimer, adorer, détester</i>), always use <b>le/la/les</b>, never partitives.',
-          tricky: 'After negation, <i>du/de la/des</i> turn into <b>de / d’</b>.'
+          guide: 'Use <b>partitive articles</b> (<b>du, de la, de l’, des</b>) to mean "some" of an uncountable food or drink. With preference verbs (<i>aimer, adorer, préférer, détester</i>), always use <b>definite articles</b> (<i>le, la, les</i>).',
+          bullets: [
+            '<b>du</b> = de + le (masc.), <b>de la</b> (fem.), <b>de l’</b> (vowel/silent h), <b>des</b> (plural).',
+            '<b>Boire (to drink):</b> je bois, tu bois, il boit, nous buvons, vous buvez, ils boivent.',
+            '<b>Manger (to eat):</b> note the spelling change in <i>nous mang<b>e</b>ons</i> to keep the soft "g".'
+          ],
+          rows: [
+            ['Je voudrais du pain et du fromage', 'I would like some bread and cheese'],
+            ['Je bois de l’eau minérale', 'I drink mineral water'],
+            ['J’adore le chocolat chaud', 'I love hot chocolate (preference → le)'],
+            ['Je ne mange pas de viande', 'I do not eat meat (negative → de)'],
+            ['L’addition, s’il vous plaît', 'The bill, please'],
+            ['Bon appétit !', 'Enjoy your meal!']
+          ],
+          wrong: 'J’aime du café. / Je ne bois pas du lait.',
+          right: 'J’aime le café. / Je ne bois pas de lait.',
+          exceptions: 'Negation converts <i>du / de la / de l’ / des</i> into <b>de / d’</b>, except with the verb <i>être</i>.',
+          tricky: '<i>Un verre de vin</i> (a glass of wine) — expressions of quantity (<i>beaucoup de, un peu de, un kilo de</i>) always take plain <b>de</b>.'
         },
         {
-          title: 'Module 4: Time, Days & Daily Routine',
-          guide: 'Use the 24-hour clock for schedules and reflexive verbs (<i>se réveiller, se lever</i>) for routines.',
-          rows: [['Il est huit heures', 'It is 8:00'], ['Il est midi', 'It is noon'], ['Je me lève à 7h', 'I wake up at 7'], ['Aujourd’hui / Demain', 'Today / Tomorrow']],
-          exceptions: 'Months and days of the week are lowercase in French.',
-          tricky: 'Say <b>je vais à l’université</b>, not <i>*à la université</i> (elision).'
+          title: 'Module 4: Time, Days, 24-Hour Clock & Daily Routine',
+          guide: 'French uses the <b>24-hour clock</b> for official schedules (trains, classes). Reflexive verbs (<i>se réveiller, se lever, se coucher</i>) require matching pronouns: <b>me, te, se, nous, vous, se</b>.',
+          bullets: [
+            '<b>Clock Basics:</b> <i>Il est huit heures</i> (8:00), <i>et quart</i> (:15), <i>et demie</i> (:30), <i>moins le quart</i> (:45).',
+            '<b>Days of the Week:</b> lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche (all lowercase!).'
+          ],
+          rows: [
+            ['Il est midi / Il est minuit', 'It is noon / It is midnight'],
+            ['Il est quatorze heures trente', 'It is 14:30 (2:30 PM)'],
+            ['Je me lève à sept heures', 'I get up at 7:00'],
+            ['Le lundi, j’ai cours', 'On Mondays, I have class'],
+            ['Je vais à l’université', 'I am going to the university'],
+            ['Aujourd’hui / Hier / Demain', 'Today / Yesterday / Tomorrow']
+          ],
+          wrong: 'Je vais à le restaurant. / Je me lève dans 7h.',
+          right: 'Je vais au restaurant (à + le = au). / Je me lève à 7h.',
+          exceptions: 'Mandatory contractions: <b>à + le = au</b>, <b>à + les = aux</b>, <b>de + le = du</b>, <b>de + les = des</b>.',
+          tricky: '<i>Se coucher</i> (to go to bed) vs. <i>dormir</i> (to sleep).'
         },
         {
-          title: 'Module 5: Demonstratives & Question Words',
-          guide: 'Demonstrative adjectives agree in gender/number: <b>ce</b> (masc.), <b>cet</b> (masc. vowel/silent h), <b>cette</b> (fem.), <b>ces</b> (plural).',
-          rows: [['Ce livre / Cet hôtel', 'This book / This hotel'], ['Cette table / Ces stylos', 'This table / These pens'], ['Qui / Quoi / Où / Quand', 'Who / What / Where / When'], ['Combien coûte... ?', 'How much does ... cost?']],
-          exceptions: 'Always use <b>est-ce que</b> for easy yes/no questions without inversion.',
-          tricky: '<b>Quel / Quelle / Quels / Quelles</b> all mean "which/what" and must agree with the noun.'
+          title: 'Module 5: Demonstratives, Quel & Question Formation',
+          guide: 'Demonstrative adjectives agree with the noun: <b>ce</b> (masc.), <b>cet</b> (masc. starting with vowel/silent h), <b>cette</b> (fem.), <b>ces</b> (plural). There are 3 ways to ask questions: intonation, <b>est-ce que</b>, and inversion.',
+          bullets: [
+            '<b>Quel Agreement:</b> quel (masc. sg.), quelle (fem. sg.), quels (masc. pl.), quelles (fem. pl.).',
+            '<b>Question Words:</b> Qui (who), Que/Quoi (what), Où (where), Quand (when), Pourquoi (why), Comment (how), Combien (how much/many).'
+          ],
+          rows: [
+            ['Ce livre / Cet hôtel', 'This book / This hotel'],
+            ['Cette table / Ces stylos', 'This table / These pens'],
+            ['Quelle heure est-il ?', 'What time is it?'],
+            ['Où habitez-vous ?', 'Where do you live?'],
+            ['Combien coûte ce sac ?', 'How much does this bag cost?'],
+            ['Est-ce que tu parles français ?', 'Do you speak French?']
+          ],
+          wrong: 'Ce étudiant est sympa. / Quel heure est-il ?',
+          right: 'Cet étudiant est sympa. / Quelle heure est-il ?',
+          exceptions: '<b>Cet</b> is ONLY for masculine singular nouns beginning with a vowel or mute <i>h</i> (<i>cet ami, cet homme</i>).',
+          tricky: 'Use <b>Parce que</b> to answer <i>Pourquoi ?</i>'
         }
       ],
       practice: [
-        { cat: 0, mod: 0, q: 'Translate into French: "Good evening"', a: 'Bonsoir', exp: 'Used from late afternoon/evening onward.' },
-        { cat: 1, mod: 1, q: 'Fill in: J’___ vingt ans. (avoir)', a: 'ai', exp: 'Age uses avoir in French.' },
-        { cat: 2, mod: 2, q: 'Translate: "I like chocolate."', a: "J'aime le chocolat.", exp: 'Preference verbs take definite articles.' },
-        { cat: 3, mod: 2, q: 'Correct: "Je n’ai pas des livres."', a: "Je n'ai pas de livres.", exp: 'Negative turns des into de.' },
-        { cat: 4, mod: 4, q: 'Choose: ___ (Ce / Cet) étudiant est français.', a: 'Cet', exp: 'Masculine noun starting with a vowel.' },
-        { cat: 5, mod: 3, q: 'Build: (est / Il / heures / neuf)', a: 'Il est neuf heures.', exp: 'Standard time expression.' }
+        { cat: 0, mod: 0, diff: 'Easy', q: 'Translate into French: "Good evening"', a: 'Bonsoir', exp: 'Used from late afternoon/evening onward.' },
+        { cat: 1, mod: 0, diff: 'Easy', q: 'Fill in: Je ___ appelle Priya.', a: "m'", exp: 'Elision before vowel a.' },
+        { cat: 2, mod: 0, diff: 'Easy', q: 'Translate: "Nice to meet you."', a: 'Enchanté', exp: 'Add -e for feminine agreement.' },
+        { cat: 3, mod: 0, diff: 'Moderate', q: 'Error Correction: "Je appelle Marc."', a: "Je m'appelle Marc.", exp: 'Reflexive s’appeler is required.' },
+        { cat: 4, mod: 0, diff: 'Moderate', q: 'Which final letters are usually pronounced (rule)?', a: 'C, R, F, L', exp: 'CaReFuL rule.' },
+        { cat: 5, mod: 0, diff: 'Hard', q: 'Build: (vous / appelez / Comment / vous / ?)', a: 'Comment vous appelez-vous ?', exp: 'Formal name question.' },
+        { cat: 0, mod: 0, diff: 'Hard', q: 'Difference between "ou" and "où"?', a: 'ou = or, où = where', exp: 'Accent grave changes meaning.' },
+
+        { cat: 0, mod: 1, diff: 'Easy', q: 'Translate: "There is / There are"', a: 'Il y a', exp: 'High-frequency expression.' },
+        { cat: 1, mod: 1, diff: 'Easy', q: 'Fill in: J’___ vingt ans.', a: 'ai', exp: 'Age uses avoir.' },
+        { cat: 2, mod: 1, diff: 'Moderate', q: 'Translate: "I do not have a sister."', a: "Je n'ai pas de sœur.", exp: 'Negative turns une into de.' },
+        { cat: 3, mod: 1, diff: 'Moderate', q: 'Error Correction: "Je n’ai pas des stylos."', a: "Je n'ai pas de stylos.", exp: 'Use de after negation.' },
+        { cat: 4, mod: 1, diff: 'Moderate', q: 'Write 80 and 90 in French words.', a: 'quatre-vingts / quatre-vingt-dix', exp: 'Base-20 counting system.' },
+        { cat: 5, mod: 1, diff: 'Hard', q: 'Choose: (C’est / Il est) un professeur.', a: "C'est", exp: 'Use C’est before article + noun.' },
+        { cat: 2, mod: 1, diff: 'Hard', q: 'Translate: "My father is an engineer."', a: 'Mon père est ingénieur.', exp: 'Drop un before profession with être.' },
+
+        { cat: 0, mod: 2, diff: 'Easy', q: 'Translate: "The bill, please."', a: "L'addition, s'il vous plaît.", exp: 'Standard café phrase.' },
+        { cat: 1, mod: 2, diff: 'Easy', q: 'Fill in: Je bois ___ eau. (partitive)', a: "de l'", exp: 'Elision before vowel.' },
+        { cat: 2, mod: 2, diff: 'Moderate', q: 'Translate: "I love chocolate."', a: "J'adore le chocolat.", exp: 'Preference verbs take definite articles.' },
+        { cat: 3, mod: 2, diff: 'Moderate', q: 'Error Correction: "Je ne mange pas du pain."', a: 'Je ne mange pas de pain.', exp: 'Partitive becomes de in negation.' },
+        { cat: 4, mod: 2, diff: 'Moderate', q: 'Conjugate manger for "nous".', a: 'nous mangeons', exp: 'Retain e to keep soft g sound.' },
+        { cat: 5, mod: 2, diff: 'Hard', q: 'Build: (beaucoup / Je / café / de / bois)', a: 'Je bois beaucoup de café.', exp: 'Quantity expressions take plain de.' },
+        { cat: 0, mod: 2, diff: 'Hard', q: 'Conjugate boire for "ils".', a: 'ils boivent', exp: 'Irregular stem change.' },
+
+        { cat: 0, mod: 3, diff: 'Easy', q: 'Translate: "It is noon / It is midnight."', a: 'Il est midi / Il est minuit.', exp: 'Never say douze heures.' },
+        { cat: 1, mod: 3, diff: 'Easy', q: 'Fill in: Il est huit heures ___ quart. (:15)', a: 'et', exp: 'Add et before quart/demie.' },
+        { cat: 2, mod: 3, diff: 'Moderate', q: 'Translate: "I go to the restaurant."', a: 'Je vais au restaurant.', exp: 'à + le = au.' },
+        { cat: 3, mod: 3, diff: 'Moderate', q: 'Error Correction: "Je vais à le parc."', a: 'Je vais au parc.', exp: 'Mandatory contraction.' },
+        { cat: 4, mod: 3, diff: 'Moderate', q: 'Write 14:30 in French.', a: 'quatorze heures trente', exp: '24-hour clock drops et demie.' },
+        { cat: 5, mod: 3, diff: 'Hard', q: 'Build: (lève / Je / heures / à / sept / me)', a: 'Je me lève à sept heures.', exp: 'Reflexive pronoun precedes verb.' },
+        { cat: 0, mod: 3, diff: 'Hard', q: 'Difference between "se coucher" and "dormir"?', a: 'to go to bed vs. to sleep', exp: 'Two distinct actions.' },
+
+        { cat: 0, mod: 4, diff: 'Easy', q: 'Translate: "Who / Where / When"', a: 'Qui / Où / Quand', exp: 'Core question words.' },
+        { cat: 1, mod: 4, diff: 'Easy', q: 'Fill in: ___ heure est-il ?', a: 'Quelle', exp: 'Heure is feminine singular.' },
+        { cat: 2, mod: 4, diff: 'Moderate', q: 'Translate: "How much does this bag cost?"', a: 'Combien coûte ce sac ?', exp: 'Useful shopping question.' },
+        { cat: 3, mod: 4, diff: 'Moderate', q: 'Error Correction: "Ce hôtel est grand."', a: 'Cet hôtel est grand.', exp: 'Silent h masculine noun takes cet.' },
+        { cat: 4, mod: 4, diff: 'Moderate', q: 'Choose: ___ (Ce / Cet / Cette) table.', a: 'Cette', exp: 'Table is feminine.' },
+        { cat: 5, mod: 4, diff: 'Hard', q: 'Build: (français / Est-ce que / parles / tu / ?)', a: 'Est-ce que tu parles français ?', exp: 'Yes/No question format.' },
+        { cat: 0, mod: 4, diff: 'Hard', q: 'Give all 4 forms of "quel".', a: 'quel, quelle, quels, quelles', exp: 'Matches gender and number.' }
       ],
       labs: [
-        { title: 'Lab 1: Phonetics, Accents & Greetings', text: 'Practice nasal vowels (on, an, in), silent final letters, and formal vs. informal introductions.' },
+        { title: 'Lab 1: Phonetics, Accents & Greetings', text: 'Practice nasal vowels (on, an, in), silent final letters, liaison, and formal vs. informal introductions.' },
         { title: 'Lab 2: Dictation & Sentence Reordering', text: 'Short audio dictation on numbers, dates, and times plus syntax reordering drills.' },
         { title: 'Lab 3: Picture Description & Daily Routine', text: 'Describe a scene using Il y a and present-tense reflexive verbs.' },
         { title: 'Lab 4: Café & Market Roleplay', text: 'Polite requests with Je voudrais..., partitive articles, and asking prices.' },
@@ -548,51 +766,150 @@
     {
       modules: [
         {
-          title: 'Module 1: Alphabet, Landkarte & Begrüßungen',
-          guide: 'All German nouns are <b>capitalized</b>. In main clauses, the conjugated verb is always in <b>Position 2</b>.',
-          rows: [['Guten Morgen / Tag', 'Good morning / Good day'], ['Wie heißen Sie?', 'What is your name? (formal)'], ['Ich komme aus Indien', 'I come from India'], ['Auf Wiedersehen / Tschüss', 'Goodbye / Bye']],
-          exceptions: '<b>W</b> sounds like English "v"; <b>V</b> sounds like "f"; <b>J</b> sounds like "y"; <b>Z</b> sounds like "ts".',
-          tricky: '<b>ß</b> (Eszett) appears after long vowels/diphthongs (<i>Straße, heißen</i>).'
+          title: 'Module 1: Alphabet, Landkarte, Pronunciation & Begrüßungen',
+          guide: 'Every German <b>noun is capitalized</b> (<i>der Tisch, die Universität</i>). In standard declarative sentences, the conjugated verb always occupies <b>Position 2</b> (Verb-Second rule).',
+          bullets: [
+            '<b>Consonant Shifts:</b> <b>W</b> = "v" (<i>Wasser</i>), <b>V</b> = "f" (<i>Vater</i>), <b>J</b> = "y" (<i>ja</i>), <b>Z</b> = "ts" (<i>Zeit</i>), <b>S</b> before vowel = "z" (<i>Sie</i>).',
+            '<b>Umlauts & ß:</b> ä (eh), ö (rounded eh), ü (rounded ee), ß (sharp "ss" after long vowels: <i>Straße, heißen</i>).',
+            '<b>Formal vs. Informal:</b> <i>du</i> (informal singular), <i>ihr</i> (informal plural), <i>Sie</i> (formal, always capitalized!).'
+          ],
+          rows: [
+            ['Guten Morgen / Guten Tag / Guten Abend', 'Good morning / Good day / Good evening'],
+            ['Auf Wiedersehen / Tschüss', 'Goodbye (formal) / Bye (informal)'],
+            ['Wie heißen Sie? / Ich heiße...', 'What is your name? (formal) / I am called...'],
+            ['Woher kommen Sie? / Ich komme aus Indien', 'Where are you from? / I come from India'],
+            ['Wie geht es Ihnen? / Es geht mir gut', 'How are you? (formal) / I am doing well'],
+            ['Bitte / Vielen Dank / Entschuldigung', 'Please / Thanks a lot / Excuse me']
+          ],
+          wrong: 'Ich komme in Indien. / Wie heißt du? (to a professor)',
+          right: 'Ich komme aus Indien. / Wie heißen Sie?',
+          exceptions: '<b>D-A-CH countries:</b> Deutschland (Germany), Österreich (Austria), Schweiz (note: <b>die Schweiz</b> always takes the article: <i>aus der Schweiz, in die Schweiz</i>).',
+          tricky: '<b>ei</b> sounds like "eye" (<i>mein</i>), while <b>ie</b> sounds like "ee" (<i>Sie, wie</i>).'
         },
         {
-          title: 'Module 2: Hobbys, Berufe & Verb Conjugation',
-          guide: 'Regular verbs take endings <b>-e, -st, -t, -en, -t, -en</b>. Professions drop the article after <i>sein</i>.',
-          rows: [['Ich bin Ingenieur', 'I am an engineer'], ['Ich spiele Fußball', 'I play football'], ['Was sind Sie von Beruf?', 'What is your profession?'], ['gern / nicht gern', 'gladly / not gladly']],
-          exceptions: 'Say <b>Ich bin Student</b>, NOT <i>*Ich bin ein Student</i>.',
-          tricky: '<i>fahren → du fährst, er fährt</i> (vowel change in 2nd & 3rd person singular).'
+          title: 'Module 2: Hobbys, Berufe, Personal Pronouns & Verb Conjugation',
+          guide: 'Remove <b>-en</b> from the infinitive to get the stem, then add regular endings: <b>ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie/Sie -en</b>. Professions drop the indefinite article after <i>sein</i>.',
+          bullets: [
+            '<b>Irregular Sein:</b> ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind.',
+            '<b>Stem-Vowel Changes (du / er/sie/es):</b> fahren → <i>fährst/fährt</i>, lesen → <i>liest/liest</i>, sprechen → <i>sprichst/spricht</i>.'
+          ],
+          rows: [
+            ['Was sind Sie von Beruf?', 'What is your profession?'],
+            ['Ich bin Ingenieur / Studentin', 'I am an engineer / student (no article)'],
+            ['Ich spiele gern Fußball', 'I like playing football'],
+            ['Ich lese nicht gern', 'I do not like reading'],
+            ['Haben Sie Zeit?', 'Do you have time?'],
+            ['Das stimmt / Das ist richtig', 'That’s right / correct']
+          ],
+          wrong: 'Ich bin ein Student. / Du fahrst nach Berlin.',
+          right: 'Ich bin Student. / Du fährst nach Berlin.',
+          exceptions: 'Add <b>ein</b> before a profession only if an adjective modifies it (<i>Er ist ein guter Arzt</i>).',
+          tricky: 'Put <b>gern</b> directly after the conjugated verb to express liking an activity (<i>Ich schwimme gern</i>).'
         },
         {
-          title: 'Module 3: Alltag, Familie & Akkusativ',
-          guide: 'In the Akkusativ (direct object), only the <b>masculine</b> article changes: <b>der → den</b>, <b>ein → einen</b>.',
-          rows: [['Ich habe einen Bruder', 'I have a brother'], ['Das ist meine Mutter', 'This is my mother'], ['Ich stehe um 7 Uhr auf', 'I get up at 7'], ['am Montag', 'on Monday']],
-          exceptions: 'Separable verbs (<i>aufstehen, einkaufen</i>) split: prefix goes to the very end.',
-          tricky: 'Possessive articles mirror <i>ein</i> endings: <i>mein Bruder / meine Schwester / meinen Bruder (Akk.)</i>.'
+          title: 'Module 3: Alltag, Familie, Separable Verbs & Akkusativ',
+          guide: 'The <b>Akkusativ</b> (direct object) case changes <b>only masculine singular</b> articles: <b>der → den</b>, <b>ein → einen</b>, <b>kein → keinen</b>, <b>mein → meinen</b>. Feminine, neuter, and plural stay identical to Nominativ.',
+          bullets: [
+            '<b>Separable Verbs (trennbare Verben):</b> Prefixes like <i>auf-, ein-, an-, mit-, zurück-</i> detach and jump to the very end of the clause (<i>aufstehen → Ich stehe um 7 Uhr auf</i>).',
+            '<b>Time Prepositions:</b> <i>um</i> + clock time (<i>um 8 Uhr</i>), <i>am</i> + day/part of day (<i>am Montag, am Morgen</i>), <i>im</i> + month/season (<i>im Juli</i>).'
+          ],
+          rows: [
+            ['Ich habe einen Bruder und eine Schwester', 'I have a brother (Akk.) and a sister'],
+            ['Das ist meine Mutter', 'This is my mother (Nom.)'],
+            ['Ich stehe jeden Tag um 6 Uhr auf', 'I get up every day at 6'],
+            ['Ich kaufe im Supermarkt ein', 'I shop at the supermarket'],
+            ['Am Wochenende habe ich frei', 'On the weekend I am free'],
+            ['Wie spät ist es?', 'What time is it?']
+          ],
+          wrong: 'Ich habe ein Bruder. / Ich aufstehe um 7 Uhr.',
+          right: 'Ich habe einen Bruder. / Ich stehe um 7 Uhr auf.',
+          exceptions: 'Inseparable prefixes (<b>be-, ge-, er-, ver-, zer-</b>) never split (<i>Ich verstehe dich</i>).',
+          tricky: 'Always use <b>um</b> for clock times, <b>am</b> for days, and <b>in der Nacht</b> (exception for "at night").'
         },
         {
-          title: 'Module 4: Essen & Trinken',
-          guide: 'Use <b>möchten</b> (would like) for polite ordering and <b>kein/keine</b> to negate nouns without an article.',
-          rows: [['Ich möchte einen Kaffee', 'I would like a coffee'], ['Ich habe keinen Hunger', 'I am not hungry'], ['Die Rechnung, bitte', 'The bill, please'], ['Das schmeckt gut!', 'That tastes good!']],
-          exceptions: 'Use <b>nicht</b> for verbs/adjectives, <b>kein</b> for nouns.',
-          tricky: '<i>essen</i> is irregular: <i>du isst, er isst</i>.'
+          title: 'Module 4: Essen & Trinken, Möchten & Kein vs. Nicht',
+          guide: 'Use <b>möchten</b> (would like) for polite orders in cafés/restaurants. Negate nouns with <b>kein/keine/keinen</b> and negate verbs/adjectives/specific nouns with <b>nicht</b>.',
+          bullets: [
+            '<b>Möchten:</b> ich möchte, du möchtest, er/sie/es möchte, wir möchten, ihr möchtet, sie/Sie möchten.',
+            '<b>Essen (to eat):</b> ich esse, du isst, er/sie/es isst, wir essen.'
+          ],
+          rows: [
+            ['Ich möchte einen Kaffee, bitte', 'I would like a coffee, please (Akk.)'],
+            ['Ich habe keinen Hunger / keinen Durst', 'I am not hungry / not thirsty'],
+            ['Das schmeckt sehr gut!', 'That tastes very good!'],
+            ['Die Rechnung, bitte', 'The bill, please'],
+            ['Zahlen, bitte! / Zusammen oder getrennt?', 'Check please! / Together or separately?'],
+            ['Guten Appetit!', 'Enjoy your meal!']
+          ],
+          wrong: 'Ich esse nicht Brot. / Ich möchte ein Kaffee.',
+          right: 'Ich esse kein Brot. / Ich möchte einen Kaffee.',
+          exceptions: '<i>Bier</i> and <i>Wasser</i> are neuter (<i>ein Bier, ein Wasser</i>); <i>Kaffee, Tee, Saft</i> are masculine (<i>einen Kaffee</i> in Akk.).',
+          tricky: '<i>Ich habe Hunger</i> ("I have hunger"), never <i>*Ich bin hungrig</i> in everyday speech.'
         },
         {
-          title: 'Module 5: Einladungsschreiben & W-Fragen',
-          guide: 'W-questions start with a W-word and keep the verb in <b>Position 2</b>.',
-          rows: [['Wer / Was / Wo / Wann', 'Who / What / Where / When'], ['Wie viel? / Warum?', 'How much? / Why?'], ['Liebe/r ...,', 'Dear ..., (letter)'], ['Viele Grüße', 'Kind regards']],
-          exceptions: 'Yes/No questions move the verb to <b>Position 1</b>.',
-          tricky: 'Watch <b>wo</b> (location) vs. <b>woher</b> (origin) vs. <b>wohin</b> (destination).'
+          title: 'Module 5: Einladungsschreiben, W-Fragen & Letter Format',
+          guide: 'W-questions start with a W-word in <b>Position 1</b> and keep the verb in <b>Position 2</b>. Yes/No questions move the conjugated verb to <b>Position 1</b>.',
+          bullets: [
+            '<b>W-Words:</b> Wer (who), Was (what), Wo (where), Woher (where from), Wohin (where to), Wann (when), Warum (why), Wie viel (how much).',
+            '<b>Letter/Email Closing:</b> Informal (<i>Liebe Anna, ... Viele Grüße</i>) vs. Formal (<i>Sehr geehrte/r Herr/Frau..., ... Mit freundlichen Grüßen</i>).'
+          ],
+          rows: [
+            ['Liebe/r ..., ich lade dich herzlich ein!', 'Dear ..., I warmly invite you!'],
+            ['Die Party beginnt um 18 Uhr', 'The party begins at 6 PM'],
+            ['Bitte gib mir bis Freitag Bescheid', 'Please let me know by Friday'],
+            ['Woher kommen Sie? / Wohin gehen Sie?', 'Where from? / Where to?'],
+            ['Wann beginnt der Kurs?', 'When does the course start?'],
+            ['Kommst du morgen?', 'Are you coming tomorrow? (Yes/No → Pos 1)']
+          ],
+          wrong: 'Wo kommen Sie? / Du kommst morgen? (formal written)',
+          right: 'Woher kommen Sie? / Kommen Sie morgen?',
+          exceptions: 'After <b>Liebe</b> (fem.) vs. <b>Lieber</b> (masc.), use a comma and start the next line with a <b>lowercase</b> letter (German convention).',
+          tricky: '<b>Wo</b> (static location) vs. <b>woher</b> (origin) vs. <b>wohin</b> (direction).'
         }
       ],
       practice: [
-        { cat: 0, mod: 0, q: 'Translate into German: "Good morning"', a: 'Guten Morgen', exp: 'Standard morning greeting.' },
-        { cat: 1, mod: 1, q: 'Fill in: Ich ___ Student. (sein)', a: 'bin', exp: 'No indefinite article with professions.' },
-        { cat: 2, mod: 2, q: 'Translate: "I have a brother."', a: 'Ich habe einen Bruder.', exp: 'Masculine Akkusativ takes einen.' },
-        { cat: 3, mod: 3, q: 'Correct: "Ich esse nicht Brot."', a: 'Ich esse kein Brot.', exp: 'Negate nouns with kein.' },
-        { cat: 4, mod: 4, q: 'Choose: ___ (Wo / Woher) kommen Sie?', a: 'Woher', exp: 'Origin uses woher + aus.' },
-        { cat: 5, mod: 2, q: 'Build: (um / Ich / auf / 7 Uhr / stehe)', a: 'Ich stehe um 7 Uhr auf.', exp: 'Separable prefix auf goes to the end.' }
+        { cat: 0, mod: 0, diff: 'Easy', q: 'Translate into German: "Good morning / Bye (informal)"', a: 'Guten Morgen / Tschüss', exp: 'Standard greetings.' },
+        { cat: 1, mod: 0, diff: 'Easy', q: 'Fill in: Ich komme ___ Indien.', a: 'aus', exp: 'Origin uses aus.' },
+        { cat: 2, mod: 0, diff: 'Moderate', q: 'Translate: "I come from Switzerland."', a: 'Ich komme aus der Schweiz.', exp: 'Die Schweiz always takes an article.' },
+        { cat: 3, mod: 0, diff: 'Moderate', q: 'Error Correction: "der tisch ist groß."', a: 'Der Tisch ist groß.', exp: 'All German nouns must be capitalized.' },
+        { cat: 4, mod: 0, diff: 'Moderate', q: 'How are "ei" and "ie" pronounced?', a: 'ei = eye, ie = ee', exp: 'e.g., mein vs. Sie.' },
+        { cat: 5, mod: 0, diff: 'Hard', q: 'Build: (heißen / Wie / Sie / ?)', a: 'Wie heißen Sie?', exp: 'Verb stays in Position 2.' },
+        { cat: 0, mod: 0, diff: 'Hard', q: 'Name the three D-A-CH countries in German.', a: 'Deutschland, Österreich, die Schweiz', exp: 'Core German-speaking region.' },
+
+        { cat: 0, mod: 1, diff: 'Easy', q: 'Translate: "I play football gladly."', a: 'Ich spiele gern Fußball.', exp: 'Use gern for activities.' },
+        { cat: 1, mod: 1, diff: 'Easy', q: 'Fill in: Ich ___ Student.', a: 'bin', exp: 'No article with professions.' },
+        { cat: 2, mod: 1, diff: 'Moderate', q: 'Translate: "What is your profession?" (formal)', a: 'Was sind Sie von Beruf?', exp: 'Standard interview question.' },
+        { cat: 3, mod: 1, diff: 'Moderate', q: 'Error Correction: "Du fahrst nach Berlin."', a: 'Du fährst nach Berlin.', exp: 'Stem-vowel change a → ä.' },
+        { cat: 4, mod: 1, diff: 'Moderate', q: 'Conjugate "lesen" for "er/sie/es".', a: 'liest', exp: 'Vowel change e → ie.' },
+        { cat: 5, mod: 1, diff: 'Hard', q: 'Build: (ein / ist / guter / Er / Arzt)', a: 'Er ist ein guter Arzt.', exp: 'Article appears only with adjective.' },
+        { cat: 0, mod: 1, diff: 'Hard', q: 'Conjugate "sprechen" for "du".', a: 'du sprichst', exp: 'Vowel change e → i.' },
+
+        { cat: 0, mod: 2, diff: 'Easy', q: 'Translate: "What time is it?"', a: 'Wie spät ist es?', exp: 'Everyday clock question.' },
+        { cat: 1, mod: 2, diff: 'Easy', q: 'Fill in: Ich habe ___ Bruder.', a: 'einen', exp: 'Masculine Akkusativ.' },
+        { cat: 2, mod: 2, diff: 'Moderate', q: 'Translate: "I wake up at 7."', a: 'Ich stehe um 7 Uhr auf.', exp: 'Separable prefix auf goes last.' },
+        { cat: 3, mod: 2, diff: 'Moderate', q: 'Error Correction: "Ich aufstehe um 6 Uhr."', a: 'Ich stehe um 6 Uhr auf.', exp: 'Prefix must split.' },
+        { cat: 4, mod: 2, diff: 'Moderate', q: 'Choose prepositions: ___ Montag / ___ 8 Uhr / ___ Juli', a: 'am / um / im', exp: 'Standard time prepositions.' },
+        { cat: 5, mod: 2, diff: 'Hard', q: 'Build: (kaufe / Supermarkt / im / ein / Ich)', a: 'Ich kaufe im Supermarkt ein.', exp: 'Separable verb einkaufen.' },
+        { cat: 4, mod: 2, diff: 'Hard', q: 'Why does "verstehen" not split?', a: 'ver- is an inseparable prefix', exp: 'be-, ge-, er-, ver-, zer- never split.' },
+
+        { cat: 0, mod: 3, diff: 'Easy', q: 'Translate: "The bill, please."', a: 'Die Rechnung, bitte.', exp: 'Restaurant phrase.' },
+        { cat: 1, mod: 3, diff: 'Easy', q: 'Fill in: Ich möchte ___ Kaffee.', a: 'einen', exp: 'der Kaffee → einen Kaffee (Akk.).' },
+        { cat: 2, mod: 3, diff: 'Moderate', q: 'Translate: "I am not hungry."', a: 'Ich habe keinen Hunger.', exp: 'Hunger is negated with keinen.' },
+        { cat: 3, mod: 3, diff: 'Moderate', q: 'Error Correction: "Ich esse nicht Brot."', a: 'Ich esse kein Brot.', exp: 'Negate nouns with kein.' },
+        { cat: 4, mod: 3, diff: 'Moderate', q: 'Conjugate "essen" for "du" and "er".', a: 'isst / isst', exp: 'Both take isst.' },
+        { cat: 5, mod: 3, diff: 'Hard', q: 'Build: (nicht / schmeckt / Das / gut)', a: 'Das schmeckt nicht gut.', exp: 'Use nicht for adjectives/adverbs.' },
+        { cat: 0, mod: 3, diff: 'Hard', q: 'Articles for Bier, Wasser, Kaffee?', a: 'das Bier, das Wasser, der Kaffee', exp: 'Key drink genders.' },
+
+        { cat: 0, mod: 4, diff: 'Easy', q: 'Translate: "Who / What / Where / When"', a: 'Wer / Was / Wo / Wann', exp: 'Core W-words.' },
+        { cat: 1, mod: 4, diff: 'Easy', q: 'Fill in: ___ kommen Sie? (origin)', a: 'Woher', exp: 'Origin question.' },
+        { cat: 2, mod: 4, diff: 'Moderate', q: 'Translate: "Kind regards" (informal & formal)', a: 'Viele Grüße / Mit freundlichen Grüßen', exp: 'Standard letter closings.' },
+        { cat: 3, mod: 4, diff: 'Moderate', q: 'Error Correction: "Wo gehen Sie?" (direction)', a: 'Wohin gehen Sie?', exp: 'Direction uses wohin.' },
+        { cat: 4, mod: 4, diff: 'Moderate', q: 'Where does the verb sit in a Yes/No question?', a: 'Position 1', exp: 'e.g., Kommst du morgen?' },
+        { cat: 5, mod: 4, diff: 'Hard', q: 'Build: (Beginnt / wann / Party / die / ?)', a: 'Wann beginnt die Party?', exp: 'W-word Pos 1, verb Pos 2.' },
+        { cat: 0, mod: 4, diff: 'Hard', q: 'Salutation for female vs male friend?', a: 'Liebe ... / Lieber ...', exp: 'Note lowercase first word after comma.' }
       ],
       labs: [
-        { title: 'Experiment 1: Alphabet, Landkarte & Begrüßungen', text: 'Practice umlauts (ä, ö, ü), ß, D-A-CH countries (Deutschland, Österreich, Schweiz), and greeting/farewell audio cards.' },
+        { title: 'Experiment 1: Alphabet, Landkarte & Begrüßungen', text: 'Practice umlauts (ä, ö, ü), ß, D-A-CH countries (Deutschland, Österreich, die Schweiz), and greeting/farewell audio cards.' },
         { title: 'Experiment 2: Hörverstehen — Hobbys und Berufe', text: 'Listening script on hobbies and jobs with zero-article profession checks.' },
         { title: 'Experiment 3: Sprechen — Alltag und Familie', text: 'Guided monologue covering daily routine with separable verbs and family members.' },
         { title: 'Experiment 4: Gespräche führen — Essen und Trinken', text: 'Restaurant and supermarket roleplay dialogues using möchten and Akkusativ.' },
@@ -606,93 +923,184 @@
         'Studio d A1 — Hermann Funk, Christina Kuhn (Cornelsen, 2010)'
       ]
     },
-    // 3: JAPANESE
+    // 3: JAPANESE (with VIT BJAP101L CAT/FAT-style content)
     {
       modules: [
         {
           title: 'Module 1: Introduction, Hiragana, Katakana, Kanji & Greetings',
-          guide: 'Japanese uses 3 scripts together: <b>Hiragana</b> (grammar/native words), <b>Katakana</b> (foreign loanwords), and <b>Kanji</b> (meanings). Word order is <b>S-O-V</b> (verb always at the end).',
-          rows: [['おはようございます', 'Good morning (Ohayō gozaimasu)'], ['こんにちは', 'Hello / Good afternoon (Konnichiwa)'], ['すみません', 'Excuse me / Sorry (Sumimasen)'], ['はじめまして', 'Nice to meet you (Hajimemashite)']],
-          exceptions: 'As particles: <b>は</b> is read <i>wa</i>, <b>へ</b> is read <i>e</i>, and <b>を</b> is read <i>o</i>. Never attach <b>-san</b> to your own name.',
-          tricky: '4, 7, 9 have two readings: use <i>yon / nana / kyū</i> generally; avoid <i>shi</i> (4) and <i>ku</i> (9) in everyday counting.'
+          guide: 'Japanese uses three scripts together: <b>Hiragana</b> (native words & grammar particles), <b>Katakana</b> (foreign loanwords like <i>コーヒー, カメラ, バス</i>), and <b>Kanji</b> (meaning characters). Sentence order is strictly <b>S–O–V</b> (verb always at the end).',
+          bullets: [
+            '<b>Self-Intro Pattern:</b> <i>はじめまして。わたしの なまえは [Name] です。インドに すんでいます。よろしく おねがいします。</i>',
+            '<b>Nationalities & Languages:</b> Country + <b>じん</b> (person), Country + <b>ご</b> (language): <i>にほんじん / にほんご, インドじん / ヒンディーご, ちゅうごくじん / ちゅうごくご</i>.',
+            '<b>Numbers 1–10:</b> いち, に, さん, よん/し, ご, ろく, なな/しち, はち, きゅう/く, じゅう.'
+          ],
+          rows: [
+            ['おはようございます', 'Good morning (Ohayō gozaimasu)'],
+            ['こんにちは / こんばんは', 'Hello / Good evening'],
+            ['おやすみなさい / さようなら', 'Good night / Goodbye'],
+            ['すみません / ありがとう ございます', 'Excuse me / Thank you very much'],
+            ['はじめまして / よろしく おねがいします', 'Nice to meet you / Please be kind to me'],
+            ['にほんごが すこし できます', 'I can speak a little Japanese']
+          ],
+          wrong: 'わたしは たなかさんです。 / にほんじんを できます。',
+          right: 'わたしは たなかです。(Never add -san to your own name!) / にほんごが できます。',
+          exceptions: 'Particle pronunciation shifts: <b>は</b> = <i>wa</i>, <b>へ</b> = <i>e</i>, <b>を</b> = <i>o</i>. Never use <b>-san</b> on yourself.',
+          tricky: '<b>いっさい</b> (1 yr old), <b>はたち</b> (20 yrs old), <b>ひとり</b> (1 person), <b>ふたり</b> (2 people), <b>よにん</b> (4 people — NOT yoshinin!).'
         },
         {
-          title: 'Module 2: My Family & My Home',
-          guide: 'Use humble <b>Uchi</b> words for your own family (<i>chichi, haha, ani</i>) when talking to outsiders, and polite <b>Soto</b> words (<i>otōsan, okāsan, oniisan</i>) for someone else’s family.',
-          rows: [['ちち / おとうさん', 'My father / Someone else’s father'], ['あります', 'Exists (non-living: rooms, objects)'], ['います', 'Exists (living: people, pets)'], ['きれいですね！', 'How pretty / clean!']],
-          exceptions: 'Use <b>います</b> for pets/people and <b>あります</b> for objects/furniture. Location takes <b>に</b>; the thing existing takes <b>が</b>.',
-          tricky: 'Both flower and nose are pronounced <b>hana</b> (花 / 鼻)—context tells you which.'
+          title: 'Module 2: My Family, My Home & あります / います',
+          guide: 'Japanese distinguishes your own family (<b>Uchi / humble</b>) from someone else’s family (<b>Soto / polite</b>). To say something exists, use <b>あります</b> for non-living things (objects, rooms) and <b>います</b> for living things (people, pets).',
+          bullets: [
+            '<b>Uchi (My family):</b> ちち (father), はは (mother), あに (older brother), あね (older sister), おとうと (younger brother), いもうと (younger sister).',
+            '<b>Soto (Other’s family):</b> おとうさん, おかあさん, おにいさん, おねえさん, おとうとさん, いもうとさん.',
+            '<b>Existence Pattern:</b> [Location] <b>に</b> [Thing] <b>が</b> <b>あります / います</b>.'
+          ],
+          rows: [
+            ['へやに つくえが みっつ あります', 'There are 3 tables in the room'],
+            ['きょうしつに がくせいが います', 'There is a student in the classroom'],
+            ['わたしのかぞくは よにん です', 'There are 4 members in my family'],
+            ['おおさかに すんでいます', 'I live in Osaka (city + に すんでいます)'],
+            ['あにの こどもは さんさいです', 'My older brother’s child is 3 years old'],
+            ['わたしの ちちは かいしゃいんです', 'My father is a company employee']
+          ],
+          wrong: 'つくえの うえに ねこが あります。 / わたしのかぞくは インドで すんでいます。',
+          right: 'つくえの うえに ねこが います。(Cat is living!) / インドに すんでいます。',
+          exceptions: 'Use <b>に</b> (not で) with <i>すんでいます</i> and <i>あります/います</i>. General counters: <i>ひとつ, ふたつ, みっつ, よっつ, いつつ, むっつ, ななつ, やっつ, ここのつ, とお</i>.',
+          tricky: '<b>せんぎょうしゅふ</b> (homemaker), <b>けんきゅうしゃ</b> (researcher), <b>きょうし</b> (teacher, humble) vs. <b>せんせい</b> (teacher, polite).'
         },
         {
-          title: 'Module 3: My Favorite Food',
-          guide: 'Two adjective types: <b>い-adjectives</b> (negative: drop い → add くない) and <b>な-adjectives</b> (add な before a noun; negative: じゃ ありません).',
-          rows: [['カレーを ください', 'One curry, please'], ['ラーメンが すきです', 'I like ramen'], ['いただきます', 'Before eating'], ['ごちそうさまでした', 'After eating']],
-          exceptions: '<b>きれい</b> (pretty) and <b>ゆうめい</b> (famous) end in -i but are <b>な-adjectives</b>! <b>いい</b> (good) becomes <b>よくない</b>.',
-          tricky: '<b>すき</b> (like) always takes particle <b>が</b>, NEVER を.'
+          title: 'Module 3: My Favorite Food, Beverages & い / な Adjectives',
+          guide: 'Japanese has two adjective groups. <b>い-adjectives</b> end in い (neg: drop い → <b>くないです</b>). <b>な-adjectives</b> take <b>な</b> before a noun (neg: <b>じゃ ありません / じゃないです</b>).',
+          bullets: [
+            '<b>い-adjectives:</b> おおきい (big), ちいさい (small), たかい (expensive), やすい (cheap), おいしい (tasty), あたらしい (new), ふるい (old).',
+            '<b>な-adjectives:</b> すき (like), きらい (dislike), きれい (pretty/clean), ゆうめい (famous), しずか (quiet), げんき (healthy).',
+            '<b>Preference Pattern:</b> [Topic] は [Noun] <b>が</b> すきです / すきじゃないです.'
+          ],
+          rows: [
+            ['これは おいしい パンです', 'This is tasty bread'],
+            ['その へやは おおきくないです', 'That room is not big (い-adj neg)'],
+            ['わたしは くだものが すきじゃないです', 'I do not like fruit'],
+            ['コーヒーを ひとつ ください', 'One coffee, please'],
+            ['いただきます / ごちそうさまでした', 'Before eating / After eating'],
+            ['いちばん すきなたべものは カレーです', 'My favorite food is curry']
+          ],
+          wrong: 'わたしは ラーメンを すきです。 / いいくないです。 / きれいな じゃないです。',
+          right: 'わたしは ラーメンが すきです。 / よくないです。(いい is irregular!) / きれいじゃないです。',
+          exceptions: '<b>きれい</b> (pretty) and <b>ゆうめい</b> (famous) end in -i but are <b>な-adjectives</b>! <b>いい</b> (good) conjugates from <b>よい</b> → <i>よくないです</i>.',
+          tricky: 'Always use particle <b>が</b> with <i>すき, きらい, できます</i> — NEVER を!'
         },
         {
-          title: 'Module 4: My Routine',
-          guide: 'Polite verbs end in <b>-ます</b> (present/future), <b>-ません</b> (negative), <b>-ました</b> (past), <b>-ませんでした</b> (past negative). Put <b>に</b> after specific times/days.',
-          rows: [['6じに おきます', 'I wake up at 6'], ['7じはん', '7:30'], ['げつようび / にちようび', 'Monday / Sunday'], ['から ... まで', 'From ... until ...']],
-          exceptions: 'Do <b>NOT</b> put に after relative time words (<i>kyō, ashita, kinō, mainichi</i>). Never add <i>desu</i> after a <i>-masu</i> verb.',
-          tricky: 'Time/month traps: 4:00 = <b>よじ</b>, 7:00 = <b>しちじ</b>, 9:00 = <b>くじ</b>; April = <b>しがつ</b>, September = <b>くがつ</b>.'
+          title: 'Module 4: My Routine, Time, Days & Months',
+          guide: 'Polite verbs end in <b>-ます</b> (present/future), <b>-ません</b> (negative), <b>-ました</b> (past), <b>-ませんでした</b> (past negative). Mark specific clock times and days of the week with <b>に</b>.',
+          bullets: [
+            '<b>Days of the Week:</b> げつようび (Mon), かようび (Tue), すいようび (Wed), もくようび (Thu), きんようび (Fri), どようび (Sat), にちようび (Sun).',
+            '<b>Months:</b> いちがつ (Jan) ... しがつ (Apr), くがつ (Sep), じゅうにがつ (Dec).',
+            '<b>Span:</b> [Start] <b>から</b> [End] <b>まで</b> (from ... until ...).'
+          ],
+          rows: [
+            ['まいにち ごぜん 6じに おきます', 'I wake up at 6 AM every day'],
+            ['あさごはんに パンを たべます', 'I eat bread for breakfast'],
+            ['ごぜん11じから ごご8じまで はたらきます', 'I work from 11 AM to 8 PM'],
+            ['きょうは なんようびですか', 'What day of the week is today?'],
+            ['よる テレビを みます', 'I watch TV at night'],
+            ['かじを します', 'I do housework']
+          ],
+          wrong: 'あしたに いきます。 / おきますです。',
+          right: 'あした いきます。(No に after relative time!) / おきます。(Never add です after -ます!)',
+          exceptions: 'Do NOT put <b>に</b> after <i>きょう, あした, きのう, まいにち</i>. Irregular hours: <b>よじ</b> (4:00), <b>しちじ</b> (7:00), <b>くじ</b> (9:00).',
+          tricky: 'Irregular months: April = <b>しがつ</b> (not yongatsu), July = <b>しちがつ</b>, September = <b>くがつ</b> (not kyūgatsu).'
         },
         {
-          title: 'Module 5: Who Is This Person? (KO-SO-A-DO & Questions)',
-          guide: '<b>こ</b> (near me), <b>そ</b> (near you), <b>あ</b> (far from both), <b>ど</b> (question). Standalone: <b>これ/それ/あれ/どれ</b>. Before a noun: <b>この/その/あの/どの</b>.',
-          rows: [['これは なんですか', 'What is this?'], ['あの ひとは だれですか', 'Who is that person?'], ['トイレは どこですか', 'Where is the restroom?'], ['たんじょうびは いつですか', 'When is your birthday?']],
-          exceptions: 'Before d/t/n sounds (like <i>desu</i>), <b>なに</b> changes to <b>なん</b>.',
-          tricky: 'Use <b>どなた</b> instead of <i>dare</i> when asking politely about teachers or elders.'
+          title: 'Module 5: Demonstratives (KO-SO-A-DO) & Question Words',
+          guide: 'Use the <b>KO–SO–A–DO</b> grid: <b>こ</b> (near speaker), <b>そ</b> (near listener), <b>あ</b> (far from both), <b>ど</b> (question). Standalone pronouns take no noun; modifier forms must be followed immediately by a noun.',
+          bullets: [
+            '<b>Standalone (Things):</b> これ (this), それ (that), あれ (that over there), どれ (which one?).',
+            '<b>Modifier (+ Noun):</b> この [N], その [N], あの [N], どの [N].',
+            '<b>Places:</b> ここ (here), そこ (there), あそこ (over there), どこ (where?).'
+          ],
+          rows: [
+            ['これは チーズバーガーです', 'This is a cheeseburger'],
+            ['でも、それは コーラじゃないです', 'But that is not coke'],
+            ['あの おとこのこは だれですか', 'Who is that boy over there?'],
+            ['おたんじょうびは いつですか', 'When is your birthday?'],
+            ['おいくつですか', 'How old are you? (polite)'],
+            ['トイレは どこですか', 'Where is the restroom?']
+          ],
+          wrong: 'これ ほんは わたしのです。 / これは なに ですか。',
+          right: 'この ほんは わたしのです。 / これは なん ですか。',
+          exceptions: 'Before d/t/n sounds (like <i>desu</i>), <b>なに</b> always becomes <b>なん</b>.',
+          tricky: 'Use <b>どなた</b> instead of <i>dare</i> when politely asking who a teacher, elder, or guest is.'
         }
       ],
       practice: [
-        { cat: 0, mod: 0, q: 'Translate into Japanese script: "Good morning"', a: 'おはようございます', exp: 'BJAP101L polite morning greeting.' },
-        { cat: 1, mod: 1, q: 'Fill in the blank: へやに いぬが ___ 。(exists - living)', a: 'います', exp: 'Living things (people/pets) take います.' },
-        { cat: 2, mod: 1, q: 'Translate: "My father is a doctor."', a: 'わたしの ちちは いしゃです。', exp: 'Use humble ちち for your own father.' },
-        { cat: 3, mod: 2, q: 'Correct: "わたしは ラーメンを すきです。"', a: 'わたしは ラーメンが すきです。', exp: 'すき takes が, not を.' },
-        { cat: 4, mod: 3, q: 'Fill in: まいにち 6じ ___ おきます。', a: 'に', exp: 'Specific clock times take particle に.' },
-        { cat: 5, mod: 4, q: 'Choose: ___ ほんは わたしのです。(これ / この)', a: 'この', exp: 'Before a noun, always use この.' },
-        { cat: 2, mod: 0, q: 'Translate: "Nice to meet you" (first meeting)', a: 'はじめまして', exp: 'Standard VIT BJAP101L self-intro opener.' }
+        { cat: 0, mod: 0, diff: 'Easy', q: 'Translate into Japanese script: "Good morning / Thank you"', a: 'おはようございます / ありがとう', exp: 'BJAP101L polite greetings.' },
+        { cat: 1, mod: 0, diff: 'Easy', q: 'Fill in: わたしは ちゅうごく ___ です。(Chinese person)', a: 'じん', exp: 'Country + じん = nationality.' },
+        { cat: 2, mod: 0, diff: 'Moderate', q: 'Translate: "Nice to meet you" (first meeting)', a: 'はじめまして', exp: 'Standard self-intro opener.' },
+        { cat: 3, mod: 0, diff: 'Moderate', q: 'Error Correction: "わたしの なまえは たなかさんです。"', a: 'わたしの なまえは たなかです。', exp: 'Never attach -san to your own name.' },
+        { cat: 4, mod: 0, diff: 'Moderate', q: 'How are particles は, へ, を pronounced?', a: 'wa, e, o', exp: 'Core reading exceptions.' },
+        { cat: 5, mod: 0, diff: 'Hard', q: 'Translate: "I can speak English and a little Japanese."', a: 'えいごと にほんごが すこし できます。', exp: 'Use が with できます.' },
+        { cat: 0, mod: 0, diff: 'Hard', q: 'Write "1 year old" and "20 years old" in Japanese script.', a: 'いっさい / はたち', exp: 'BJAP101L FAT high-frequency counters.' },
+
+        { cat: 0, mod: 1, diff: 'Easy', q: 'Translate: "younger sister / family / doctor"', a: 'いもうと / かぞく / いしゃ', exp: 'Core Module 2 vocabulary.' },
+        { cat: 1, mod: 1, diff: 'Easy', q: 'Fill in: へやに いぬが ___ 。(exists - living)', a: 'います', exp: 'Living things take います.' },
+        { cat: 2, mod: 1, diff: 'Moderate', q: 'Translate: "There are 3 tables in this room."', a: 'このへやに つくえが みっつ あります。', exp: 'Objects take あります + general counter.' },
+        { cat: 3, mod: 1, diff: 'Moderate', q: 'Error Correction: "つくえの うえに ほんが います。"', a: 'つくえの うえに ほんが あります。', exp: 'Books are non-living → あります.' },
+        { cat: 4, mod: 1, diff: 'Moderate', q: 'Fill in: わたしは インド ___ すんでいます。', a: 'に', exp: 'すんでいます always takes に.' },
+        { cat: 5, mod: 1, diff: 'Hard', q: 'Translate: "My older brother lives in Germany."', a: 'あには ドイツに すんでいます。', exp: 'From BJAP101L FAT paper.' },
+        { cat: 0, mod: 1, diff: 'Hard', q: 'Write "1 person", "2 people", "4 people" in Hiragana.', a: 'ひとり / ふたり / よにん', exp: 'Irregular person counters.' },
+
+        { cat: 0, mod: 2, diff: 'Easy', q: 'Translate: "tasty bread / expensive car / cheap pencil"', a: 'おいしいパン / たかい くるま / やすい えんぴつ', exp: 'From BJAP101L FAT paper.' },
+        { cat: 1, mod: 2, diff: 'Easy', q: 'Fill in: わたしは くだもの ___ すきじゃないです。', a: 'が', exp: 'すき takes が, never を.' },
+        { cat: 2, mod: 2, diff: 'Moderate', q: 'Translate: "One coffee, please."', a: 'コーヒーを ひとつ ください。', exp: 'Ordering pattern.' },
+        { cat: 3, mod: 2, diff: 'Moderate', q: 'Error Correction: "わたしは ラーメンを すきです。"', a: 'わたしは ラーメンが すきです。', exp: 'Classic CAT-2 error correction.' },
+        { cat: 4, mod: 2, diff: 'Moderate', q: 'Conjugate "いい" (good) to negative polite.', a: 'よくないです', exp: 'Irregular adjective conjugation.' },
+        { cat: 5, mod: 2, diff: 'Hard', q: 'Translate: "That person does not like coke."', a: 'あのひとは コーラが すきじゃないです。', exp: 'From BJAP101L FAT paper.' },
+        { cat: 4, mod: 2, diff: 'Hard', q: 'Are きれい and ゆうめい い-adj or な-adj?', a: 'な-adjectives', exp: 'End in -i but behave as な-adj.' },
+
+        { cat: 0, mod: 3, diff: 'Easy', q: 'Translate: "Wednesday, Thursday, Friday"', a: 'すいようび、もくようび、きんようび', exp: 'Core days of the week.' },
+        { cat: 1, mod: 3, diff: 'Easy', q: 'Fill in: まいにち 6じ ___ おきます。', a: 'に', exp: 'Specific clock time takes に.' },
+        { cat: 2, mod: 3, diff: 'Moderate', q: 'Translate: "I work from 11 AM to 8 PM."', a: 'ごぜん11じから ごご8じまで はたらきます。', exp: 'From BJAP101L FAT paper.' },
+        { cat: 3, mod: 3, diff: 'Moderate', q: 'Error Correction: "あしたに いきます。"', a: 'あした いきます。', exp: 'No に after relative time words.' },
+        { cat: 4, mod: 3, diff: 'Moderate', q: 'Write 4:00, 7:00, 9:00 in Hiragana.', a: 'よじ / しちじ / くじ', exp: 'Irregular hour readings.' },
+        { cat: 5, mod: 3, diff: 'Hard', q: 'Write April, July, September, December in Hiragana.', a: 'しがつ / しちがつ / くがつ / じゅうにがつ', exp: 'Irregular month readings.' },
+        { cat: 3, mod: 3, diff: 'Hard', q: 'Error Correction: "まいにち ねますです。"', a: 'まいにち ねます。', exp: 'Never add です after a -ます verb.' },
+
+        { cat: 0, mod: 4, diff: 'Easy', q: 'Translate: "Who / Where / When / What"', a: 'だれ / どこ / いつ / なに(なん)', exp: 'Core question words.' },
+        { cat: 1, mod: 4, diff: 'Easy', q: 'Fill in: ___ は わたしの とけいです。(This)', a: 'これ', exp: 'Standalone near speaker.' },
+        { cat: 2, mod: 4, diff: 'Moderate', q: 'Translate: "This is a cheeseburger, but that is not coke."', a: 'これは チーズバーガーです。でも、それは コーラじゃないです。', exp: 'From BJAP101L FAT paper.' },
+        { cat: 3, mod: 4, diff: 'Moderate', q: 'Error Correction: "これ ほんは しろいです。"', a: 'この ほんは しろいです。', exp: 'Use この before a noun.' },
+        { cat: 4, mod: 4, diff: 'Moderate', q: 'When does なに change to なん?', a: 'Before d, t, or n sounds (e.g., なんですか)', exp: 'Sound assimilation rule.' },
+        { cat: 5, mod: 4, diff: 'Hard', q: 'Translate: "Who is that boy over there?"', a: 'あの おとこのこは だれですか。', exp: 'From BJAP101L FAT paper.' },
+        { cat: 0, mod: 4, diff: 'Hard', q: 'Polite word for "who" (for teachers/elders)?', a: 'どなた', exp: 'Polite equivalent of だれ.' }
       ],
-      labs: [] // Japanese Lab placeholder
+      labs: []
     }
   ];
 
   // ---- App State ----
   const state = {
-    lang: 0,
-    mode: 0, // 0 Theory, 1 Lab
-    sub: 0,  // 0 Notes, 1 Practice, 2 Quiz
-    mod: 0,
-    catFilter: -1, // -1 All
-    quizLen: 10,
-    quizScope: 'mod', // 'mod' or 'all'
-    quizActive: false,
-    quizIdx: 0,
-    quizScore: 0,
-    quizItems: [],
-    quizAnswered: false,
+    lang: 0, mode: 0, sub: 0, mod: 0,
+    catFilter: -1, diffFilter: 'All',
+    quizLen: 10, quizScope: 'mod', quizActive: false, quizIdx: 0, quizScore: 0, quizItems: [], quizAnswered: false,
     paperLang: 0
   };
 
-  // ---- Rendering ----
   function renderHeaderProfile() {
-    const name = safeGet('polygo_user_name', 'Guest');
-    document.getElementById('openProfileBtn').textContent = 'Profile: ' + name;
+    document.getElementById('openProfileBtn').textContent = 'Profile: ' + safeGet('polygo_user_name', 'Guest');
   }
 
   function renderBars() {
-    document.querySelectorAll('#langBar .pill').forEach(b => b.classList.toggle('active', Number(b.dataset.lang) === state.lang));
+    document.getElementById('langSelect').value = String(state.lang);
     document.querySelectorAll('#modeBar .pill').forEach(b => b.classList.toggle('active', Number(b.dataset.mode) === state.mode));
     document.querySelectorAll('#subBar .pill').forEach(b => b.classList.toggle('active', Number(b.dataset.sub) === state.sub));
     document.querySelectorAll('#modBar .pill').forEach(b => b.classList.toggle('active', Number(b.dataset.mod) === state.mod));
-    document.getElementById('subBar').style.display = state.mode === 0 ? 'flex' : 'none';
-    document.getElementById('modBarWrap').style.display = state.mode === 0 ? 'flex' : 'none';
+    document.getElementById('theoryControls').style.display = state.mode === 0 ? 'flex' : 'none';
   }
 
   function renderNotes(root) {
     const langObj = LANGS[state.lang];
     const m = DATA[state.lang].modules[state.mod];
+    const bulletsHtml = (m.bullets || []).map(b => `<li>${b}</li>`).join('');
     const rowsHtml = m.rows.map(([src, en], i) => `
       <tr>
         <td><b>${src}</b> <button class="btn-ghost" style="padding:2px 8px;font-size:0.75rem;margin-left:6px;" data-speak="${i}">Listen</button></td>
@@ -702,15 +1110,21 @@
 
     root.innerHTML = `
       <div class="card">
-        <span class="tag">${langObj.name}</span>
+        <span class="tag">${langObj.name} • Module ${state.mod + 1}</span>
         <h2 style="margin-top:8px;">${m.title}</h2>
         <h3>Beginner Guide</h3>
         <p>${m.guide}</p>
-        <h3>Key Phrases & Grammar</h3>
+        ${bulletsHtml ? `<h3>Detailed Grammar & Usage Rules</h3><ul class="clean">${bulletsHtml}</ul>` : ''}
+        <h3>Key Phrases & Vocabulary</h3>
         <table>
           <thead><tr><th>${langObj.name}</th><th>English</th></tr></thead>
           <tbody>${rowsHtml}</tbody>
         </table>
+        <h3>Wrong vs. Right</h3>
+        <div class="wvr-grid">
+          <div class="wvr-bad"><b>✗ Wrong:</b> ${m.wrong}</div>
+          <div class="wvr-ok"><b>✓ Right:</b> ${m.right}</div>
+        </div>
         <div class="callout">
           <strong>Exceptions & Tricky Rules:</strong> ${m.exceptions}
         </div>
@@ -719,25 +1133,30 @@
       </div>
     `;
     root.querySelectorAll('[data-speak]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.speak);
-        speakText(m.rows[idx][0], langObj.tts);
-      });
+      btn.addEventListener('click', () => speakText(m.rows[Number(btn.dataset.speak)][0], langObj.tts));
     });
   }
 
   function renderPractice(root) {
     const langObj = LANGS[state.lang];
     const all = DATA[state.lang].practice;
-    const filtered = all.filter(item => item.mod === state.mod && (state.catFilter === -1 || item.cat === state.catFilter));
+    const filtered = all.filter(item =>
+      item.mod === state.mod &&
+      (state.catFilter === -1 || item.cat === state.catFilter) &&
+      (state.diffFilter === 'All' || item.diff === state.diffFilter)
+    );
 
-    const filterBtns = `<button class="pill ${state.catFilter === -1 ? 'active' : ''}" data-cat="-1">All</button>` +
+    const catBtns = `<button class="pill ${state.catFilter === -1 ? 'active' : ''}" data-cat="-1">All Types</button>` +
       CATS.map((c, i) => `<button class="pill ${state.catFilter === i ? 'active' : ''}" data-cat="${i}">${c}</button>`).join('');
+
+    const diffBtns = ['All', ...DIFFS].map(d =>
+      `<button class="pill ${state.diffFilter === d ? 'active' : ''}" data-diff="${d}">${d === 'All' ? 'All Levels' : d}</button>`
+    ).join('');
 
     const cards = filtered.length ? filtered.map((item, i) => `
       <div class="q-card">
         <div class="q-meta">
-          <span>${CATS[item.cat]}</span>
+          <span><span style="color:var(--accent);">${CATS[item.cat]}</span> &nbsp;<span class="diff diff-${item.diff}">${item.diff}</span></span>
           <button class="btn-ghost" style="padding:2px 8px;font-size:0.75rem;" data-pspeak="${i}">Listen</button>
         </div>
         <div style="font-weight:600;margin-bottom:8px;">${item.q}</div>
@@ -747,46 +1166,36 @@
           <span style="color:var(--muted);">${item.exp}</span>
         </div>
       </div>
-    `).join('') : `<div class="card"><p>No items in this filter yet. Try switching to <b>All</b> categories.</p></div>`;
+    `).join('') : `<div class="card"><p>No items match this filter. Try switching to <b>All Types</b> or <b>All Levels</b>.</p></div>`;
 
     root.innerHTML = `
       <div class="card">
         <h2>${langObj.name} Practice Bank — Module ${state.mod + 1}</h2>
-        <p>6 Question Types • Click Listen for pronunciation or Show Answer for explanations.</p>
-        <div class="btn-group" id="catFilterBar" style="margin:12px 0;">${filterBtns}</div>
+        <p>Filter by question type and difficulty level (Easy, Moderate, Hard).</p>
+        <div class="btn-group" style="margin:12px 0 8px;">${catBtns}</div>
+        <div class="btn-group" style="margin:0 0 14px;">${diffBtns}</div>
         ${cards}
       </div>
     `;
 
-    root.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => {
-      state.catFilter = Number(b.dataset.cat);
-      render();
-    }));
+    root.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => { state.catFilter = Number(b.dataset.cat); render(); }));
+    root.querySelectorAll('[data-diff]').forEach(b => b.addEventListener('click', () => { state.diffFilter = b.dataset.diff; render(); }));
     root.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => {
-      const idx = b.dataset.toggle;
-      const box = document.getElementById('ans-' + idx);
+      const box = document.getElementById('ans-' + b.dataset.toggle);
       const open = box.classList.toggle('open');
       b.textContent = open ? 'Hide Answer' : 'Show Answer';
     }));
     root.querySelectorAll('[data-pspeak]').forEach(b => b.addEventListener('click', () => {
-      const idx = Number(b.dataset.pspeak);
-      speakText(filtered[idx].a, langObj.tts);
+      speakText(filtered[Number(b.dataset.pspeak)].a, langObj.tts);
     }));
   }
 
   function startQuiz() {
     const pool = DATA[state.lang].practice.filter(item => state.quizScope === 'all' || item.mod === state.mod);
     const items = [];
-    for (let i = 0; i < state.quizLen; i++) {
-      items.push(pool[i % pool.length]);
-    }
-    // simple shuffle
+    for (let i = 0; i < state.quizLen; i++) items.push(pool[i % pool.length]);
     items.sort(() => Math.random() - 0.5);
-    state.quizItems = items;
-    state.quizIdx = 0;
-    state.quizScore = 0;
-    state.quizActive = true;
-    state.quizAnswered = false;
+    state.quizItems = items; state.quizIdx = 0; state.quizScore = 0; state.quizActive = true; state.quizAnswered = false;
     logUsage('quiz_start', `${LANGS[state.lang].name} (${state.quizLen} Qs)`);
     render();
   }
@@ -842,13 +1251,13 @@
     }
 
     const q = state.quizItems[state.quizIdx];
-    const progress = Math.round(((state.quizIdx) / state.quizItems.length) * 100);
+    const progress = Math.round((state.quizIdx / state.quizItems.length) * 100);
     const accentHtml = langObj.accents.map(ch => `<button type="button" class="accent-btn" data-acc="${ch}">${ch}</button>`).join('');
 
     root.innerHTML = `
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span class="tag">${CATS[q.cat]}</span>
+          <span><span class="tag">${CATS[q.cat]}</span> &nbsp;<span class="diff diff-${q.diff}">${q.diff}</span></span>
           <span style="font-size:0.85rem;color:var(--muted);">Question ${state.quizIdx + 1} of ${state.quizItems.length}</span>
         </div>
         <div class="progress-track"><div class="progress-fill" style="width:${progress}%;"></div></div>
@@ -862,86 +1271,43 @@
         <div id="quizFeedback"></div>
       </div>
     `;
-
     const input = document.getElementById('quizAnsInput');
-    root.querySelectorAll('[data-acc]').forEach(b => b.addEventListener('click', () => {
-      input.value += b.dataset.acc;
-      input.focus();
-    }));
-
+    root.querySelectorAll('[data-acc]').forEach(b => b.addEventListener('click', () => { input.value += b.dataset.acc; input.focus(); }));
     document.getElementById('checkQuizBtn').addEventListener('click', () => {
       if (state.quizAnswered) return;
       state.quizAnswered = true;
-      const userVal = input.value.trim().toLowerCase().replace(/[.!?。]/g, '');
-      const corrVal = q.a.trim().toLowerCase().replace(/[.!?。]/g, '');
+      const u = input.value.trim().toLowerCase().replace(/[.!?。]/g, '');
+      const c = q.a.trim().toLowerCase().replace(/[.!?。]/g, '');
       const fb = document.getElementById('quizFeedback');
-      if (userVal && userVal === corrVal) {
-        state.quizScore++;
-        fb.innerHTML = `<div class="feedback-ok">Correct! ${q.exp}</div>`;
-      } else {
-        fb.innerHTML = `<div class="feedback-bad">Correct answer: <b>${q.a}</b> — ${q.exp}</div>`;
-      }
+      if (u && u === c) { state.quizScore++; fb.innerHTML = `<div class="feedback-ok">Correct! ${q.exp}</div>`; }
+      else { fb.innerHTML = `<div class="feedback-bad">Correct answer: <b>${q.a}</b> — ${q.exp}</div>`; }
       document.getElementById('nextQuizBtn').style.display = 'inline-block';
     });
-
-    document.getElementById('nextQuizBtn').addEventListener('click', () => {
-      state.quizIdx++;
-      state.quizAnswered = false;
-      render();
-    });
+    document.getElementById('nextQuizBtn').addEventListener('click', () => { state.quizIdx++; state.quizAnswered = false; render(); });
   }
 
   function renderLab(root) {
     const langObj = LANGS[state.lang];
     const labs = DATA[state.lang].labs || [];
     if (!labs.length) {
-      root.innerHTML = `
-        <div class="card">
-          <span class="tag">${langObj.name} Lab</span>
-          <h2 style="margin-top:8px;">Coming Soon</h2>
-          <p>The ${langObj.name} Lab module is being prepared. You can continue using Study Notes, Practice Bank, Quizzes, and the Past Papers Vault below.</p>
-        </div>
-      `;
+      root.innerHTML = `<div class="card"><span class="tag">${langObj.name} Lab</span><h2 style="margin-top:8px;">Coming Soon</h2><p>The ${langObj.name} Lab module is being prepared. You can continue using Study Notes, Practice Bank, Quizzes, and the Past Papers Vault below.</p></div>`;
       return;
     }
-
-    const refsHtml = (DATA[state.lang].refs || []).length ? `
-      <div class="card">
-        <h3>Textbooks & Reference Books</h3>
-        <ul style="margin:6px 0 0;padding-left:20px;color:var(--muted);font-size:0.9rem;">
-          ${DATA[state.lang].refs.map(r => `<li style="margin-bottom:4px;">${r}</li>`).join('')}
-        </ul>
-      </div>
-    ` : '';
-
-    root.innerHTML = labs.map(l => `
-      <div class="card">
-        <span class="tag">${langObj.name} Lab</span>
-        <h3 style="margin-top:8px;">${l.title}</h3>
-        <p>${l.text}</p>
-      </div>
-    `).join('') + refsHtml;
+    const refsHtml = (DATA[state.lang].refs || []).length ? `<div class="card"><h3>Textbooks & Reference Books</h3><ul class="clean">${DATA[state.lang].refs.map(r => `<li>${r}</li>`).join('')}</ul></div>` : '';
+    root.innerHTML = labs.map(l => `<div class="card"><span class="tag">${langObj.name} Lab</span><h3 style="margin-top:8px;">${l.title}</h3><p>${l.text}</p></div>`).join('') + refsHtml;
   }
 
   function render() {
     renderBars();
     const root = document.getElementById('appRoot');
     try {
-      if (state.mode === 1) {
-        renderLab(root);
-      } else if (state.sub === 0) {
-        renderNotes(root);
-      } else if (state.sub === 1) {
-        renderPractice(root);
-      } else {
-        renderQuiz(root);
-      }
-    } catch (err) {
-      root.innerHTML = `<div class="card"><p style="color:var(--bad);">Something went wrong rendering this view.</p></div>`;
-    }
+      if (state.mode === 1) renderLab(root);
+      else if (state.sub === 0) renderNotes(root);
+      else if (state.sub === 1) renderPractice(root);
+      else renderQuiz(root);
+    } catch { root.innerHTML = `<div class="card"><p style="color:var(--bad);">Something went wrong rendering this view.</p></div>`; }
   }
 
-  // ---- Past Papers Vault Logic ----
   function loadPapers(langIdx) {
     const langName = LANGS[langIdx].name;
     const list = document.getElementById('papersList');
@@ -959,111 +1325,72 @@
         }
         list.innerHTML = data.papers.map(p => `
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:#fff;">
-            <div>
-              <strong>${p.type} · ${p.slotOrYear}</strong>
-              <div style="font-size:0.82rem;color:var(--muted);">${p.fileName} — uploaded by ${p.uploadedBy}</div>
-            </div>
+            <div><strong>${p.type} · ${p.slotOrYear}</strong><div style="font-size:0.82rem;color:var(--muted);">${p.fileName} — uploaded by ${p.uploadedBy}</div></div>
             <a href="${p.url}" target="_blank" rel="noopener" class="pill active" style="text-decoration:none;font-size:0.82rem;">Open</a>
           </div>
         `).join('');
       })
-      .catch(() => {
-        list.innerHTML = `<div style="color:var(--bad);font-size:0.9rem;">Unable to load ${langName} papers right now (you may be offline).</div>`;
-      });
+      .catch(() => { list.innerHTML = `<div style="color:var(--bad);font-size:0.9rem;">Unable to load ${langName} papers right now (you may be offline).</div>`; });
   }
 
-  // ---- Event Listeners ----
-  document.getElementById('langBar').addEventListener('click', e => {
-    const b = e.target.closest('[data-lang]');
-    if (!b) return;
-    state.lang = Number(b.dataset.lang);
-    state.catFilter = -1;
-    state.quizActive = false;
+  // ---- Events ----
+  document.getElementById('langSelect').addEventListener('change', e => {
+    state.lang = Number(e.target.value);
+    state.catFilter = -1; state.diffFilter = 'All'; state.quizActive = false;
     logUsage('switch_language', LANGS[state.lang].name);
     render();
   });
-
   document.getElementById('modeBar').addEventListener('click', e => {
-    const b = e.target.closest('[data-mode]');
-    if (!b) return;
-    state.mode = Number(b.dataset.mode);
-    render();
+    const b = e.target.closest('[data-mode]'); if (!b) return;
+    state.mode = Number(b.dataset.mode); render();
   });
-
   document.getElementById('subBar').addEventListener('click', e => {
-    const b = e.target.closest('[data-sub]');
-    if (!b) return;
-    state.sub = Number(b.dataset.sub);
-    state.quizActive = false;
-    render();
+    const b = e.target.closest('[data-sub]'); if (!b) return;
+    state.sub = Number(b.dataset.sub); state.quizActive = false; render();
   });
-
   document.getElementById('modBar').addEventListener('click', e => {
-    const b = e.target.closest('[data-mod]');
-    if (!b) return;
-    state.mod = Number(b.dataset.mod);
-    state.catFilter = -1;
-    state.quizActive = false;
-    render();
+    const b = e.target.closest('[data-mod]'); if (!b) return;
+    state.mod = Number(b.dataset.mod); state.catFilter = -1; state.diffFilter = 'All'; state.quizActive = false; render();
   });
-
   document.getElementById('paperLangTabs').addEventListener('click', e => {
-    const b = e.target.closest('[data-plang]');
-    if (!b) return;
+    const b = e.target.closest('[data-plang]'); if (!b) return;
     state.paperLang = Number(b.dataset.plang);
     document.querySelectorAll('#paperLangTabs .pill').forEach(p => p.classList.toggle('active', Number(p.dataset.plang) === state.paperLang));
     document.getElementById('paperUploadBtn').textContent = 'Upload to ' + LANGS[state.paperLang].name;
     loadPapers(state.paperLang);
   });
-
   document.getElementById('paperUploadForm').addEventListener('submit', e => {
     e.preventDefault();
     const status = document.getElementById('paperStatus');
     const langName = LANGS[state.paperLang].name;
     const file = document.getElementById('paperFile').files[0];
     if (!file) return;
-
     if (!API_URL || API_URL.includes('YOUR_APPS_SCRIPT_URL')) {
       status.textContent = 'Please configure API_URL with your Google Apps Script Web App URL first.';
       return;
     }
-
     const uploader = document.getElementById('paperUploader').value.trim();
-    safeSet('polygo_user_name', uploader);
-    renderHeaderProfile();
-
+    safeSet('polygo_user_name', uploader); renderHeaderProfile();
     status.textContent = 'Uploading to ' + langName + '...';
     const reader = new FileReader();
     reader.onload = () => {
       const base64 = reader.result.split(',')[1];
       fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          kind: 'upload',
-          language: langName,
-          paperType: document.getElementById('paperType').value,
-          slotOrYear: document.getElementById('paperSlot').value.trim(),
-          uploadedBy: uploader,
-          fileName: file.name,
-          mimeType: file.type,
-          fileBase64: base64
+          kind: 'upload', language: langName, paperType: document.getElementById('paperType').value,
+          slotOrYear: document.getElementById('paperSlot').value.trim(), uploadedBy: uploader,
+          fileName: file.name, mimeType: file.type, fileBase64: base64
         })
-      })
-      .then(() => {
+      }).then(() => {
         status.textContent = 'Uploaded successfully to ' + langName + '!';
-        e.target.reset();
-        loadPapers(state.paperLang);
+        e.target.reset(); loadPapers(state.paperLang);
         logUsage('upload_paper', langName + ' — ' + file.name);
-      })
-      .catch(() => {
-        status.textContent = 'Upload failed. Check your connection and Apps Script URL.';
-      });
+      }).catch(() => { status.textContent = 'Upload failed. Check your connection and Apps Script URL.'; });
     };
     reader.readAsDataURL(file);
   });
 
-  // Profile Modal
   const modal = document.getElementById('profileModal');
   document.getElementById('openProfileBtn').addEventListener('click', () => {
     document.getElementById('profName').value = safeGet('polygo_user_name', '');
@@ -1074,17 +1401,12 @@
   document.getElementById('saveProfileBtn').addEventListener('click', () => {
     const n = document.getElementById('profName').value.trim() || 'Guest';
     const r = document.getElementById('profReg').value.trim() || '-';
-    safeSet('polygo_user_name', n);
-    safeSet('polygo_user_reg', r);
-    renderHeaderProfile();
-    modal.classList.remove('open');
+    safeSet('polygo_user_name', n); safeSet('polygo_user_reg', r);
+    renderHeaderProfile(); modal.classList.remove('open');
     logUsage('profile_save', n + ' (' + r + ')');
   });
 
-  // Init
-  renderHeaderProfile();
-  render();
-  loadPapers(state.paperLang);
+  renderHeaderProfile(); render(); loadPapers(state.paperLang);
   logUsage('app_open', new Date().toLocaleString());
 })();
 </script>

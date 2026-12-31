@@ -400,7 +400,10 @@
       <div class="brand-badge">PG</div>
       <span>PolyGo</span>
     </div>
-    <button class="btn-ghost" id="openProfileBtn">Profile: Guest</button>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button class="btn-ghost" id="openInfoBtn" title="About PolyGo & Disclaimer" aria-label="Information" style="width:34px;height:34px;padding:0;display:grid;place-items:center;border-radius:999px;font-weight:800;font-size:1rem;">i</button>
+      <button class="btn-ghost" id="openProfileBtn">Profile: Guest</button>
+    </div>
   </div>
 </header>
 
@@ -472,8 +475,52 @@
     <div id="paperStatus" style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;"></div>
     <div id="papersList" style="display:grid;gap:10px;"></div>
   </section>
+  <!-- Private Feedback & Review Section (Saved ONLY to your Google Sheet) -->
+  <section class="card" id="feedbackSection" style="margin-top:20px;">
+    <h2 style="margin:0 0 6px;">Feedback & Review</h2>
+    <p style="font-size:0.9rem;margin-bottom:12px;">Share your honest review, report mistakes, or suggest future enhancements. Submissions go privately to the student developer team.</p>
+    <form id="feedbackForm" style="display:grid;gap:10px;background:var(--bg);padding:14px;border-radius:12px;border:1px solid var(--border);">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;">
+        <input id="fbName" type="text" placeholder="Your Name (optional)" />
+        <select id="fbRating" required>
+          <option value="5">⭐⭐⭐⭐⭐ (5/5 - Very Helpful)</option>
+          <option value="4">⭐⭐⭐⭐ (4/5 - Good)</option>
+          <option value="3">⭐⭐⭐ (3/5 - Average)</option>
+          <option value="2">⭐⭐ (2/5 - Needs Work)</option>
+          <option value="1">⭐ (1/5 - Poor)</option>
+        </select>
+      </div>
+      <textarea id="fbMessage" class="lab-textarea" style="margin-top:0;" placeholder="Write your honest review, corrections, or suggestions for future enhancements..." required></textarea>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <span id="fbStatus" style="font-size:0.86rem;font-weight:600;color:var(--muted);"></span>
+        <button type="submit" class="btn-primary" id="fbSubmitBtn">Submit Feedback</button>
+      </div>
+    </form>
+  </section>
 </main>
-
+  <!-- About / Information Modal -->
+<div class="modal-backdrop" id="infoModal">
+  <div class="modal" style="max-width:480px;">
+    <h2 style="margin-bottom:8px;">About PolyGo</h2>
+    <p style="font-size:0.9rem;margin-bottom:10px;">
+      This app is developed by a team of <strong>B.Tech students</strong> to help fellow B.Tech students prepare for their respective foreign language exams.
+    </p>
+    <div class="callout" style="margin:10px 0;">
+      <strong>Important Disclaimer:</strong>
+      <ul class="clean" style="margin:6px 0 0;font-size:0.86rem;">
+        <li>This tool is <strong>not 100% reliable</strong> on its own—relying solely on it will not guarantee cracking 100% of the questions in your exam.</li>
+        <li>Exam question papers are <strong>highly faculty-dependent</strong>. Always prioritize your faculty's class notes, PPTs, and prescribed textbook.</li>
+        <li>This app was built by consulting with students who had their own past papers and shared how their exams were structured.</li>
+      </ul>
+    </div>
+    <p style="font-size:0.88rem;margin-bottom:14px;">
+      Any changes, corrections, or improvements are always welcomed! Please share an <strong>honest review</strong> of this tool and your ideas for future enhancements in the <strong>Feedback &amp; Review</strong> section at the bottom of the page.
+    </p>
+    <div style="display:flex;justify-content:flex-end;">
+      <button class="btn-primary" id="closeInfoBtn">Got it</button>
+    </div>
+  </div>
+</div>
 <!-- Student Profile Modal -->
 <div class="modal-backdrop" id="profileModal">
   <div class="modal">
@@ -3292,7 +3339,58 @@
     renderHeaderProfile(); modal.classList.remove('open');
     logUsage('profile_save', n + ' (' + r + ')');
   });
+  // ---- Info Modal Logic ----
+  const infoModal = document.getElementById('infoModal');
+  const openInfoBtn = document.getElementById('openInfoBtn');
+  const closeInfoBtn = document.getElementById('closeInfoBtn');
+  if (openInfoBtn && infoModal && closeInfoBtn) {
+    openInfoBtn.addEventListener('click', () => infoModal.classList.add('open'));
+    closeInfoBtn.addEventListener('click', () => infoModal.classList.remove('open'));
+    infoModal.addEventListener('click', (e) => {
+      if (e.target === infoModal) infoModal.classList.remove('open');
+    });
+  }
 
+  // ---- Private Feedback & Review Submission ----
+  const feedbackForm = document.getElementById('feedbackForm');
+  if (feedbackForm) {
+    feedbackForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fbBtn = document.getElementById('fbSubmitBtn');
+      const fbStatus = document.getElementById('fbStatus');
+      const name = (document.getElementById('fbName').value || '').trim() || safeGet('polygo_user_name', 'Anonymous');
+      const rating = document.getElementById('fbRating').value;
+      const message = (document.getElementById('fbMessage').value || '').trim();
+      if (!message) return;
+
+      fbBtn.disabled = true;
+      fbStatus.style.color = 'var(--muted)';
+      fbStatus.textContent = 'Sending feedback...';
+
+      fetch(API_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          kind: 'feedback',
+          name,
+          regNo: safeGet('polygo_user_reg', '-'),
+          rating,
+          language: LANGS[state.lang].name,
+          message
+        })
+      }).then(() => {
+        fbStatus.style.color = 'var(--ok)';
+        fbStatus.textContent = 'Thank you! Your feedback has been sent privately.';
+        feedbackForm.reset();
+      }).catch(() => {
+        fbStatus.style.color = 'var(--bad)';
+        fbStatus.textContent = 'Could not send right now. Please try again.';
+      }).finally(() => {
+        fbBtn.disabled = false;
+      });
+    });
+  }
   renderHeaderProfile(); render(); loadPapers(state.paperLang);
   logUsage('app_open', new Date().toLocaleString());
 })();

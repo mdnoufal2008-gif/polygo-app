@@ -3237,24 +3237,24 @@
             msg.style.color = 'var(--muted)';
             msg.textContent = 'Deleting...';
             fetch(API_URL, {
-              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 kind: 'delete',
                 language: langName,
                 rowId: p.rowId || p.id || '',
+                url: p.url || '',
                 fileUrl: p.url || '',
+                fileName: p.fileName || '',
                 pin: pin
               })
             })
-              .then(r => r.json().catch(() => ({ ok: true })))
-              .then(res => {
-                if (res && res.ok === false) {
-                  msg.style.color = 'var(--bad)';
-                  msg.textContent = res.error || 'Invalid PIN or Admin Key.';
-                  return;
-                }
+              .then(() => {
+                msg.style.color = 'var(--ok)';
+                msg.textContent = 'Delete request sent! Refreshing...';
                 logUsage('delete_paper', langName + ' — ' + p.fileName);
-                loadPapers(langIdx);
+                setTimeout(() => loadPapers(langIdx), 1200);
               })
               .catch(() => {
                 msg.style.color = 'var(--bad)';
@@ -3309,7 +3309,6 @@
     reader.onload = () => {
       const base64 = reader.result.split(',')[1];
       fetch(API_URL, {
-        kind: 'delete',
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'application/json' },

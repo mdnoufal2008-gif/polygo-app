@@ -3309,6 +3309,7 @@
     reader.onload = () => {
       const base64 = reader.result.split(',')[1];
       fetch(API_URL, {
+        kind: 'delete',
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'application/json' },

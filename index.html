@@ -3309,7 +3309,9 @@
     reader.onload = () => {
       const base64 = reader.result.split(',')[1];
       fetch(API_URL, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           kind: 'upload', language: langName, paperType: document.getElementById('paperType').value,
           slotOrYear: document.getElementById('paperSlot').value.trim(), uploadedBy: uploader,
@@ -3318,7 +3320,8 @@
         })
       }).then(() => {
         status.textContent = 'Uploaded successfully to ' + langName + '!';
-        e.target.reset(); loadPapers(state.paperLang);
+        e.target.reset();
+        setTimeout(() => loadPapers(state.paperLang), 1500);
         logUsage('upload_paper', langName + ' — ' + file.name);
       }).catch(() => { status.textContent = 'Upload failed. Check your connection and Apps Script URL.'; });
     };

@@ -3323,7 +3323,7 @@
         e.target.reset();
         setTimeout(() => loadPapers(state.paperLang), 1500);
         logUsage('upload_paper', langName + ' — ' + file.name);
-      }).catch(() => { status.textContent = 'Upload failed. Check your connection and Apps Script URL.'; });
+      }).catch((err) => { status.textContent = 'Upload failed: ' + err.message; });
     };
     reader.readAsDataURL(file);
   });

@@ -2952,25 +2952,17 @@
 // Dedicated Quiz Engine using QUIZ_BANK (Balanced Easy / Moderate / Hard for 10, 20, 25, 30)
   function startQuiz() {
     const bank = QUIZ_BANK[state.lang] || [];
-    const pool = bank.filter(item => state.quizScope === 'all' || item.mod === state.mod);
-
-    // Helper to shuffle an array
     const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
 
-    // Split pool by difficulty and shuffle each group
-    const easy = shuffle(pool.filter(q => q.diff === 'Easy'));
-    const mod  = shuffle(pool.filter(q => q.diff === 'Moderate'));
-    const hard = shuffle(pool.filter(q => q.diff === 'Hard'));
+    // Separate primary pool (selected module or all modules) and backup pool (other modules)
+    const primaryPool = bank.filter(item => state.quizScope === 'all' || item.mod === state.mod);
+    const backupPool = state.quizScope === 'all' ? [] : bank.filter(item => item.mod !== state.mod);
 
-    const total = state.quizLen;
+    const total = Math.min(state.quizLen, bank.length);
     const base = Math.floor(total / 3);
     const rem = total % 3;
 
-    // Equal split for every quiz length:
-    // 10 -> 4 Easy, 3 Moderate, 3 Hard
-    // 20 -> 7 Easy, 7 Moderate, 6 Hard
-    // 25 -> 9 Easy, 8 Moderate, 8 Hard
-    // 30 -> 10 Easy, 10 Moderate, 10 Hard
+    // Balanced target split
     const splits = {
       10: { Easy: 4, Moderate: 3, Hard: 3 },
       20: { Easy: 7, Moderate: 7, Hard: 6 },
@@ -2983,27 +2975,51 @@
       Hard: base
     };
 
-    const pickFrom = (arr, count) => {
-      const res = [];
-      if (!arr.length) return res;
-      for (let i = 0; i < count; i++) {
-        res.push(arr[i % arr.length]);
+    const used = new Set();
+    const items = [];
+
+    // Helper: pick up to `count` UNIQUE questions of a given difficulty
+    const pickUniqueByDiff = (pool, diff, count) => {
+      const candidates = shuffle(pool.filter(q => q.diff === diff && !used.has(q.q)));
+      const picked = [];
+      for (const q of candidates) {
+        if (picked.length >= count) break;
+        used.add(q.q);
+        picked.push(q);
       }
-      return res;
+      return picked;
     };
 
-    const items = shuffle([
-      ...pickFrom(easy, takeCount.Easy),
-      ...pickFrom(mod, takeCount.Moderate),
-      ...pickFrom(hard, takeCount.Hard)
-    ]);
+    // 1. Pick balanced unique questions from the primary pool first,
+    //    then top up from other modules (backupPool) if a single module is too small.
+    ['Easy', 'Moderate', 'Hard'].forEach(diff => {
+      const needed = takeCount[diff];
+      const fromPrimary = pickUniqueByDiff(primaryPool, diff, needed);
+      items.push(...fromPrimary);
 
-    state.quizItems = items;
+      const stillNeeded = needed - fromPrimary.length;
+      if (stillNeeded > 0 && backupPool.length > 0) {
+        const fromBackup = pickUniqueByDiff(backupPool, diff, stillNeeded);
+        items.push(...fromBackup);
+      }
+    });
+
+    // 2. Safety net: if any difficulty was short, fill remaining slots with any unused unique questions
+    if (items.length < total) {
+      const leftovers = shuffle(bank.filter(q => !used.has(q.q)));
+      for (const q of leftovers) {
+        if (items.length >= total) break;
+        used.add(q.q);
+        items.push(q);
+      }
+    }
+
+    state.quizItems = shuffle(items);
     state.quizIdx = 0;
     state.quizScore = 0;
     state.quizActive = true;
     state.quizAnswered = false;
-    logUsage('quiz_start', `${LANGS[state.lang].name} (${state.quizLen} Qs)`);
+    logUsage('quiz_start', `${LANGS[state.lang].name} (${state.quizItems.length} Qs)`);
     render();
   }
 

@@ -2622,155 +2622,177 @@
     }
   ];
 
-  // ---- COMPLETELY SEPARATE QUIZ_BANK (30 unique items per language, MIXED MCQ + Typed, NEVER repeats Practice Bank!) ----
   const QUIZ_BANK = [
-    // 0: SPANISH (30 unique)
+    // 0: SPANISH (30 unique — 10 Easy, 10 Moderate, 10 Hard)
     [
+      // Module 1 (mod: 0) — 2 Easy, 2 Moderate, 2 Hard
       { mod:0, cat:0, diff:'Easy', type:'mcq', q:'Which letter is ALWAYS silent in Spanish?', opts:['h','j','g','r'], a:'h', exp:'e.g., hola, hotel, hora.' },
-      { mod:0, cat:4, diff:'Easy', type:'mcq', q:'Which pronoun is formal singular "you"?', opts:['tú','usted','vosotros','ellos'], a:'usted', exp:'Use usted with professors and elders.' },
-      { mod:0, cat:2, diff:'Easy', q:'Type the Spanish for "See you tomorrow":', a:'Hasta mañana', exp:'Common farewell phrase.' },
-      { mod:0, cat:0, diff:'Moderate', type:'mcq', q:'What gender is "el sistema"?', opts:['Masculine','Feminine','Both','Neuter'], a:'Masculine', exp:'Greek-origin -ma nouns are masculine.' },
-      { mod:0, cat:4, diff:'Moderate', q:'Complete: Nosotros ___ (llamarse) Ana y Luis.', a:'nos llamamos', exp:'First-person plural reflexive.' },
-      { mod:0, cat:3, diff:'Hard', type:'mcq', q:'Which sentence asks about personality (not mood)?', opts:['¿Cómo eres?','¿Cómo estás?','¿Dónde estás?','¿Qué tal?'], a:'¿Cómo eres?', exp:'Ser describes permanent traits.' },
+      { mod:0, cat:2, diff:'Easy', q:'Write in Spanish: "Nice to meet you":', a:'Mucho gusto', exp:'Common polite introduction phrase.' },
+      { mod:0, cat:0, diff:'Moderate', type:'mcq', q:'Which definite article matches "problema"?', opts:['el','la','los','las'], a:'el', exp:'Greek-origin -ma nouns are masculine (el problema).' },
+      { mod:0, cat:4, diff:'Moderate', q:'Fill in the blank: "___ agua está fría." (definite article)', a:'el', exp:'Stressed initial a- noun takes el in the singular.' },
+      { mod:0, cat:3, diff:'Hard', type:'mcq', q:'Fix the error: "Mi madre es un profesora." (Hint: unmodified professions drop a word)', opts:['Mi madre es profesora.','Mi madre es una profesora.','Mi madre está profesora.','Mi madre eres profesora.'], a:'Mi madre es profesora.', exp:'Omit the indefinite article before an unmodified profession.' },
+      { mod:0, cat:2, diff:'Hard', q:'Solve in Spanish numerals: "sesenta y seis - tres =" (Hint: 66 - 3)', a:'sesenta y tres', exp:'66 - 3 = 63.' },
 
+      // Module 2 (mod: 1) — 2 Easy, 2 Moderate, 2 Hard
       { mod:1, cat:4, diff:'Easy', type:'mcq', q:'Which acronym summarizes the uses of ESTAR?', opts:['PLACE','DOCTOR','SOV','DACH'], a:'PLACE', exp:'Position, Location, Action, Condition, Emotion.' },
-      { mod:1, cat:1, diff:'Easy', q:'Fill in (tener): Nosotros ___ mucha sed.', a:'tenemos', exp:'Thirst uses tener.' },
-      { mod:1, cat:0, diff:'Easy', type:'mcq', q:'What does "tengo frío" mean?', opts:['I am cold','I am hot','I am sleepy','I am tired'], a:'I am cold', exp:'Literal: I have cold.' },
-      { mod:1, cat:4, diff:'Moderate', type:'mcq', q:'Choose the correct possessive for "our books":', opts:['nuestros libros','nuestro libros','nuestras libros','su libros'], a:'nuestros libros', exp:'Matches masculine plural noun.' },
-      { mod:1, cat:3, diff:'Moderate', q:'Fix: "Ellas es profesoras."', a:'Ellas son profesoras.', exp: 'Plural subject requires son.' },
-      { mod:1, cat:2, diff:'Hard', type:'mcq', q:'"Él está aburrido" means:', opts:['He is bored','He is boring','He is smart','He is ready'], a:'He is bored', exp:'Estar = temporary feeling.' },
+      { mod:1, cat:1, diff:'Easy', q:'Fill in (Ser/Tener): "Yo ___ 48 años."', a:'tengo', exp:'Age always uses tener in Spanish.' },
+      { mod:1, cat:4, diff:'Moderate', type:'mcq', q:'Complete: "___ (Nosotros) casa en la playa es acogedora."', opts:['Nuestra','Nuestro','Nuestras','Su'], a:'Nuestra', exp:'Matches feminine singular noun casa.' },
+      { mod:1, cat:3, diff:'Moderate', q:'Fix the error: "Ellas es abogadas."', a:'Ellas son abogadas.', exp:'Plural subject requires son.' },
+      { mod:1, cat:2, diff:'Hard', type:'mcq', q:'Complete with Ser/Estar: "El concierto ___ a las 9 de la tarde." (Hint: scheduled events)', opts:['es','está','son','están'], a:'es', exp:'Scheduled events use SER, not estar.' },
+      { mod:1, cat:3, diff:'Hard', q:'Fix the error: "¿Ustedes sois de España?" (Hint: ustedes takes 3rd-person plural)', a:'¿Ustedes son de España?', exp:'Ustedes always takes the 3rd-person plural form (son).' },
 
+      // Module 3 (mod: 2) — 2 Easy, 2 Moderate, 2 Hard
       { mod:2, cat:4, diff:'Easy', type:'mcq', q:'With infinitive verbs, gustar is always:', opts:['gusta','gustan','gusto','gustas'], a:'gusta', exp:'Infinitives take singular gusta.' },
-      { mod:2, cat:1, diff:'Easy', q:'Fill in: A nosotros ___ gusta la música.', a:'nos', exp:'Indirect object pronoun for we.' },
-      { mod:2, cat:0, diff:'Moderate', type:'mcq', q:'What is "Enjoy your meal!" in Spanish?', opts:['¡Buen provecho!','De nada','Con permiso','Igualmente'], a:'¡Buen provecho!', exp:'Used before eating.' },
-      { mod:2, cat:4, diff:'Moderate', type:'mcq', q:'How do you agree with "No me gusta el té"?', opts:['A mí tampoco','A mí también','Yo sí','Yo gusto'], a:'A mí tampoco', exp:'Tampoco = me neither.' },
-      { mod:2, cat:2, diff:'Moderate', q:'Type the Spanish for "I am vegetarian" (masc.):', a:'Soy vegetariano', exp:'Identity uses ser without un.' },
-      { mod:2, cat:3, diff:'Hard', type:'mcq', q:'Which noun takes "el" in singular despite being feminine?', opts:['agua fría','casa blanca','mesa negra','silla roja'], a:'agua fría', exp:'Stressed initial a- sound.' },
+      { mod:2, cat:1, diff:'Easy', q:'Fill in: "A mí ___ gustan mucho los libros de aventura."', a:'me', exp:'Indirect object pronoun for yo.' },
+      { mod:2, cat:0, diff:'Moderate', type:'mcq', q:'Complete with muy/mucho: "La casa es ___ luminosa."', opts:['muy','mucho','mucha','muchos'], a:'muy', exp:'Use muy before adjectives.' },
+      { mod:2, cat:2, diff:'Moderate', q:'Complete with muy/mucho: "Hay ___ fruta en la mesa."', a:'mucha', exp:'Agrees with feminine singular noun fruta.' },
+      { mod:2, cat:4, diff:'Hard', type:'mcq', q:'Fill in: "___ (gustar) ver películas de acción." (A ellos) (Hint: infinitive keeps verb singular)', opts:['les gusta','les gustan','le gusta','nos gusta'], a:'les gusta', exp:'Infinitive action keeps gustar singular.' },
+      { mod:2, cat:4, diff:'Hard', q:'Type the Spanish agreement for "Me neither" (Hint: A mí t...):', a:'A mí tampoco', exp:'Tampoco agrees with negative statements.' },
 
-      { mod:3, cat:0, diff:'Easy', type:'mcq', q:'What is "noon" in Spanish?', opts:['mediodía','medianoche','cuarto','media'], a:'mediodía', exp:'Midnight is medianoche.' },
+      // Module 4 (mod: 3) — 2 Easy, 2 Moderate, 2 Hard
+      { mod:3, cat:0, diff:'Easy', type:'mcq', q:'What is "Midnight" in Spanish?', opts:['medianoche','mediodía','mañana','tarde'], a:'medianoche', exp:'Noon is mediodía.' },
       { mod:3, cat:1, diff:'Easy', q:'Fill in contraction: Voy ___ parque (a + el).', a:'al', exp:'Mandatory contraction.' },
-      { mod:3, cat:4, diff:'Moderate', type:'mcq', q:'Which is correct for 1:15?', opts:['Es la una y cuarto','Son las una y cuarto','Es la una y media','Son las una menos cuarto'], a:'Es la una y cuarto', exp:'1:00 uses singular Es la una.' },
-      { mod:3, cat:2, diff:'Moderate', q:'Type the Spanish for "I shower" (ducharse):', a:'Me ducho', exp:'First-person singular reflexive.' },
-      { mod:3, cat:0, diff:'Hard', type:'mcq', q:'Which day is capitalized in Spanish?', opts:['None of them','Lunes','Domingo','Viernes'], a:'None of them', exp:'Days and months stay lowercase.' },
-      { mod:3, cat:4, diff:'Hard', q:'Fill in: La oficina ___ (de + el) profesor.', a:'del', exp:'Mandatory contraction de + el = del.' },
+      { mod:3, cat:4, diff:'Moderate', type:'mcq', q:'How do you say 10:15 p.m. in Spanish?', opts:['Son las diez y cuarto de la noche','Es la diez y cuarto','Son las diez menos cuarto','Son las diez y media'], a:'Son las diez y cuarto de la noche', exp:'Quarter past ten at night.' },
+      { mod:3, cat:2, diff:'Moderate', q:'Reflexive verb: "Yo ___ (cepillarse) los dientes."', a:'me cepillo', exp:'First-person singular reflexive.' },
+      { mod:3, cat:0, diff:'Hard', type:'mcq', q:'Fill in Estar+gerundio: "Mi hermano ___ (dormir) ahora." (Hint: stem vowel o → u)', opts:['está durmiendo','está dormiendo','es durmiendo','está dormando'], a:'está durmiendo', exp:'Irregular gerund: dormir → durmiendo.' },
+      { mod:3, cat:4, diff:'Hard', q:'Fill in: La oficina ___ (de + el) profesor. (Hint: mandatory contraction)', a:'del', exp:'Mandatory contraction de + el = del.' },
 
+      // Module 5 (mod: 4) — 2 Easy, 2 Moderate, 2 Hard
       { mod:4, cat:0, diff:'Easy', type:'mcq', q:'What does "encima de" mean?', opts:['on top of','under','behind','between'], a:'on top of', exp:'Opposite of debajo de.' },
-      { mod:4, cat:1, diff:'Easy', q:'Fill in: ___ silla aquí es cómoda. (This fem.)', a:'Esta', exp: 'Fem. singular near speaker.' },
-      { mod:4, cat:4, diff:'Moderate', type:'mcq', q:'Which means "because" (one word, no accent)?', opts:['porque','por qué','porqué','para qué'], a:'porque', exp:'por qué = why.' },
-      { mod:4, cat:0, diff:'Moderate', q:'Type the Spanish for "between":', a:'entre', exp:'Preposition of place.' },
-      { mod:4, cat:4, diff:'Hard', type:'mcq', q:'Which asks "to where" (destination)?', opts:['¿Adónde?','¿Dónde?','¿Cuándo?','¿Cuánto?'], a:'¿Adónde?', exp:'Used with verbs of motion.' },
-      { mod:4, cat:2, diff:'Hard', q:'Type the fem. plural demonstrative for "those far away":', a:'aquellas', exp:'Remote distance feminine plural.' }
+      { mod:4, cat:1, diff:'Easy', q:'Fill in: ___ silla aquí es cómoda. (This fem.)', a:'Esta', exp:'Fem. singular near speaker.' },
+      { mod:4, cat:4, diff:'Moderate', type:'mcq', q:'Fill in: "El colegio ___ a la derecha del parque."', opts:['está','es','hay','tiene'], a:'está', exp:'Location of buildings uses estar.' },
+      { mod:4, cat:0, diff:'Moderate', q:'Fill in: "En este jardín ___ muchas flores bonitas."', a:'hay', exp:'Existence ("there are") uses hay.' },
+      { mod:4, cat:4, diff:'Hard', type:'mcq', q:'Which asks "to where" (destination)? (Hint: combine "a" + "dónde")', opts:['¿Adónde?','¿Dónde?','¿Cuándo?','¿Cuánto?'], a:'¿Adónde?', exp:'Used with verbs of motion.' },
+      { mod:4, cat:2, diff:'Hard', q:'Type the fem. plural demonstrative for "those far away" (Hint: starts with "aq..."):', a:'aquellas', exp:'Remote distance feminine plural.' }
     ],
-    // 1: FRENCH (30 unique)
+
+    // 1: FRENCH (30 unique — 10 Easy, 10 Moderate, 10 Hard)
     [
+      // Module 1 (mod: 0) — 2 Easy, 2 Moderate, 2 Hard
       { mod:0, cat:0, diff:'Easy', type:'mcq', q:'Which accent creates the soft "s" in "français"?', opts:['cédille (ç)','aigu (é)','grave (è)','tréma (ë)'], a:'cédille (ç)', exp:'Softens c before a/o/u.' },
-      { mod:0, cat:4, diff:'Easy', type:'mcq', q:'What does "où" (with accent grave) mean?', opts:['where','or','and','who'], a:'where', exp:'ou without accent means "or".' },
       { mod:0, cat:2, diff:'Easy', q:'Type the French for "See you soon":', a:'À bientôt', exp:'Polite farewell.' },
       { mod:0, cat:0, diff:'Moderate', type:'mcq', q:'In "vous avez", pronouncing the s as "z" is called:', opts:['Liaison','Elision','Inversion','Negation'], a:'Liaison', exp:'Connects silent consonant to vowel.' },
-      { mod:0, cat:2, diff:'Moderate', q:'Type the French for "I come from India":', a:"Je viens d'Inde", exp:'Uses venir de + country.' },
-      { mod:0, cat:3, diff:'Hard', type:'mcq', q:'Which word blocks elision due to aspirated h?', opts:['le héros','l’hôtel','l’homme','l’heure'], a:'le héros', exp:'H aspiré prevents l’.' },
+      { mod:0, cat:2, diff:'Moderate', q:'What is the nationality for "La Belgique"?', a:'belge', exp:'Same form for masculine and feminine.' },
+      { mod:0, cat:3, diff:'Hard', type:'mcq', q:'Which word blocks elision due to aspirated h? (Hint: it is a noun for a hero)', opts:['le héros','l’hôtel','l’homme','l’heure'], a:'le héros', exp:'H aspiré prevents l’.' },
+      { mod:0, cat:4, diff:'Hard', q:'Preposition: "Il habite ___ Japon." (Hint: masculine country)', a:'au', exp:'Masculine country takes au.' },
 
+      // Module 2 (mod: 1) — 2 Easy, 2 Moderate, 2 Hard
       { mod:1, cat:4, diff:'Easy', type:'mcq', q:'Conjugate être for "nous":', opts:['sommes','êtes','sont','suis'], a:'sommes', exp:'nous sommes.' },
-      { mod:1, cat:1, diff:'Easy', q:'Fill in: Vous ___ (avoir) quel âge ?', a:'avez', exp:'Age uses avoir.' },
-      { mod:1, cat:0, diff:'Easy', type:'mcq', q:'What is 70 in French?', opts:['soixante-dix','septante','quatre-vingts','soixante-neuf'], a:'soixante-dix', exp:'60 + 10.' },
-      { mod:1, cat:4, diff:'Moderate', type:'mcq', q:'Which possessive fits "my female friend (amie)"?', opts:['mon amie','ma amie','mes amie','sa amie'], a:'mon amie', exp:'Vowel sound forces mon.' },
-      { mod:1, cat:2, diff:'Moderate', q:'Type the French for "There is no cinema":', a:"Il n'y a pas de cinéma", exp:'Negative il y a.' },
-      { mod:1, cat:0, diff:'Hard', type:'mcq', q:'"J’ai soif" means:', opts:['I am thirsty','I am hungry','I am cold','I am sleepy'], a:'I am thirsty', exp:'Literal: I have thirst.' },
+      { mod:1, cat:1, diff:'Easy', q:'Fill in: "Vous ___ (avoir) une belle maison !"', a:'avez', exp:'Second-person plural of avoir.' },
+      { mod:1, cat:0, diff:'Moderate', type:'mcq', q:'What is 88 in French?', opts:['quatre-vingt-huit','huitante-huit','soixante-huit','quatre-vingts-huit'], a:'quatre-vingt-huit', exp:'Drop the -s on vingt when followed by another number.' },
+      { mod:1, cat:4, diff:'Moderate', q:'Which possessive fits "my female friend (amie)"?', opts:['mon amie','ma amie','mes amie','sa amie'], a:'mon amie', exp:'Vowel sound forces mon.' },
+      { mod:1, cat:2, diff:'Hard', type:'mcq', q:'Negate: "Les filles sont en France." (Hint: ne...pas wraps the verb)', opts:['Les filles ne sont pas en France.','Les filles ne sont pas de France.','Les filles sont ne pas en France.','Les filles ne pas sont en France.'], a:'Les filles ne sont pas en France.', exp:'ne...pas wraps the conjugated verb.' },
+      { mod:1, cat:2, diff:'Hard', q:'Type the French for "There is no cinema" (Hint: Il n\'y a pas de...):', a:"Il n'y a pas de cinéma", exp:'Negative il y a takes de.' },
 
+      // Module 3 (mod: 2) — 2 Easy, 2 Moderate, 2 Hard
       { mod:2, cat:4, diff:'Easy', type:'mcq', q:'What is the masculine singular partitive article?', opts:['du','de la',"de l'",'des'], a:'du', exp:'de + le = du.' },
       { mod:2, cat:1, diff:'Easy', q:'Fill in: Nous ___ (prendre) un café.', a:'prenons', exp:'Irregular -re verb.' },
-      { mod:2, cat:0, diff:'Moderate', type:'mcq', q:'What does "le petit déjeuner" mean?', opts:['Breakfast','Lunch','Dinner','Dessert'], a:'Breakfast', exp:'Déjeuner = lunch.' },
-      { mod:2, cat:4, diff:'Moderate', type:'mcq', q:'After "beaucoup" (a lot), which article is used?', opts:['de','du','des','de la'], a:'de', exp:'Quantity expressions take plain de.' },
-      { mod:2, cat:2, diff:'Moderate', q:'Type the French for "Enjoy your meal!":', a:'Bon appétit', exp:'Dining phrase.' },
-      { mod:2, cat:4, diff:'Hard', q:'Conjugate "boire" for "vous":', opts:['buvez','boivez','buvons','boivent'], a:'buvez', exp:'nous buvons, vous buvez.' },
+      { mod:2, cat:0, diff:'Moderate', type:'mcq', q:'Translate: "Elle va ___ Espagne."', opts:['en','à','au','aux'], a:'en', exp:'Feminine country / vowel start takes en.' },
+      { mod:2, cat:4, diff:'Moderate', q:'After "beaucoup" (a lot), which article is used?', opts:['de','du','des','de la'], a:'de', exp:'Quantity expressions take plain de.' },
+      { mod:2, cat:4, diff:'Hard', type:'mcq', q:'Partitive/Contracted: "Le stylo ___ étudiante." (Hint: noun starts with a vowel)', opts:["de l'",'de la','du','des'], a:"de l'", exp:'Vowel sound before étudiante takes de l’.' },
+      { mod:2, cat:2, diff:'Hard', q:'Conjugate "boire" for "vous" (Hint: stem changes to buv-):', a:'buvez', exp:'nous buvons, vous buvez.' },
 
+      // Module 4 (mod: 3) — 2 Easy, 2 Moderate, 2 Hard
       { mod:3, cat:0, diff:'Easy', type:'mcq', q:'What is "midnight" in French?', opts:['minuit','midi','demie','quart'], a:'minuit', exp:'Noon is midi.' },
       { mod:3, cat:1, diff:'Easy', q:'Fill in: à + les = ___', a:'aux', exp:'Mandatory plural contraction.' },
-      { mod:3, cat:4, diff:'Moderate', q:'Which means "8:45" in French?', opts:['neuf heures moins le quart','huit heures et quart','neuf heures et demie','huit heures moins le quart'], a:'neuf heures moins le quart', exp:'Quarter till nine.' },
+      { mod:3, cat:4, diff:'Moderate', type:'mcq', q:'How is "17h45" written in French?', opts:['dix-sept heures quarante-cinq','dix-sept heures et demie','cinq heures quarante-cinq','dix-huit heures et quart'], a:'dix-sept heures quarante-cinq', exp:'24-hour clock format.' },
       { mod:3, cat:2, diff:'Moderate', q:'Type the French for "Yesterday":', a:'Hier', exp:'Time adverb.' },
-      { mod:3, cat:4, diff:'Hard', type:'mcq', q:'In the 24-hour clock, 15:30 is said:', opts:['quinze heures trente','quinze heures et demie','trois heures trente','midi trente'], a:'quinze heures trente', exp:'Drop et demie in 24h.' },
-      { mod:3, cat:1, diff:'Hard', q:'Fill in: de + les = ___', a:'des', exp:'Plural contraction.' },
+      { mod:3, cat:4, diff:'Hard', type:'mcq', q:'What is "00.20" in the 24-hour clock? (Hint: uses "zéro heure")', opts:['zéro heure vingt','minuit moins vingt','douze heures vingt','vingt heures'], a:'zéro heure vingt', exp:'Midnight in 24h format is zéro heure.' },
+      { mod:3, cat:1, diff:'Hard', q:'Fill in: de + les = ___ (Hint: mandatory plural contraction)', a:'des', exp:'Plural contraction.' },
 
+      // Module 5 (mod: 4) — 2 Easy, 2 Moderate, 2 Hard
       { mod:4, cat:0, diff:'Easy', type:'mcq', q:'What does "Pourquoi ?" mean?', opts:['Why?','How?','Who?','When?'], a:'Why?', exp:'Answered with Parce que.' },
       { mod:4, cat:1, diff:'Easy', q:'Fill in: ___ livres (these books):', a:'Ces', exp:'Plural demonstrative.' },
-      { mod:4, cat:4, diff:'Moderate', type:'mcq', q:'Which word answers "Pourquoi ?"?', opts:['Parce que','Combien','Qui','Quel'], a:'Parce que', exp:'Means "because".' },
+      { mod:4, cat:4, diff:'Moderate', type:'mcq', q:'Interrogative adjective: "Tu aimes ___ chemise ?"', opts:['quelle','quel','quels','quelles'], a:'quelle', exp:'la chemise is feminine singular.' },
       { mod:4, cat:0, diff:'Moderate', q:'Type the French for "How much / How many?":', a:'Combien', exp:'Quantity question word.' },
-      { mod:4, cat:4, diff:'Hard', type:'mcq', q:'Which "quel" matches "étudiantes" (fem. pl.)?', opts:['quelles','quels','quelle','quel'], a:'quelles', exp:'Feminine plural agreement.' },
-      { mod:4, cat:2, diff:'Hard', q:'Type the masc. sg. demonstrative before a vowel:', a:'cet', exp:'e.g., cet ami, cet hôtel.' }
+      { mod:4, cat:4, diff:'Hard', type:'mcq', q:'Interrogative adjective: "___ livres achète-t-il ?" (Hint: le livre is masc. plural)', opts:['Quels','Quelles','Quel','Quelle'], a:'Quels', exp:'le livre is masculine plural.' },
+      { mod:4, cat:2, diff:'Hard', q:'Type the masc. sg. demonstrative before a vowel (Hint: e.g., ___ ami):', a:'cet', exp:'e.g., cet ami, cet hôtel.' }
     ],
-    // 2: GERMAN (30 unique)
-    [
-      { mod:0, cat:0, diff:'Easy', type:'mcq', q:'How is German "W" pronounced?', opts:['like English "v"','like English "w"','like English "f"','like English "y"'], a:'like English "v"', exp:'e.g., Wasser.' },
-      { mod:0, cat:4, diff:'Easy', type:'mcq', q:'What position does the conjugated verb take in a statement?', opts:['Position 2','Position 1','End','Position 3'], a:'Position 2', exp:'Verb-Second rule.' },
-      { mod:0, cat:2, diff:'Easy', q:'Type the German for "Good night":', a:'Gute Nacht', exp:'Evening farewell.' },
-      { mod:0, cat:0, diff:'Moderate', type:'mcq', q:'What is the capital of Österreich (Austria)?', opts:['Wien','Berlin','Bern','Zürich'], a:'Wien', exp:'Vienna.' },
-      { mod:0, cat:0, diff:'Moderate', q:'What does "Freut mich!" mean?', opts:['Nice to meet you!','Excuse me!','Thank you!','See you soon!'], a:'Nice to meet you!', exp:'Greeting response.' },
-      { mod:0, cat:4, diff:'Hard', type:'mcq', q:'How is German "Z" pronounced?', opts:['ts','z','sh','k'], a:'ts', exp:'e.g., Zeit = "tsite".' },
 
+    // 2: GERMAN (30 unique — 10 Easy, 10 Moderate, 10 Hard)
+    [
+      // Module 1 (mod: 0) — 2 Easy, 2 Moderate, 2 Hard
+      { mod:0, cat:0, diff:'Easy', type:'mcq', q:'How is German "W" pronounced?', opts:['like English "v"','like English "w"','like English "f"','like English "y"'], a:'like English "v"', exp:'e.g., Wasser.' },
+      { mod:0, cat:2, diff:'Easy', q:'Type the German for "Good night":', a:'Gute Nacht', exp:'Evening farewell.' },
+      { mod:0, cat:0, diff:'Moderate', type:'mcq', q:'What is the capital of Deutschland?', opts:['Berlin','Wien','Bern','München'], a:'Berlin', exp:'Capital of Germany.' },
+      { mod:0, cat:1, diff:'Moderate', q:'Solve in German: "vierzig - drei ="', a:'siebenunddreißig', exp:'40 - 3 = 37.' },
+      { mod:0, cat:4, diff:'Hard', type:'mcq', q:'How is German "Z" pronounced? (Hint: think of "Zeit")', opts:['ts','z','sh','k'], a:'ts', exp:'e.g., Zeit = "tsite".' },
+      { mod:0, cat:4, diff:'Hard', q:'Definite article for "Mädchen" (girl) (Hint: all -chen nouns are the same gender):', a:'das', exp:'All nouns ending in -chen are neuter.' },
+
+      // Module 2 (mod: 1) — 2 Easy, 2 Moderate, 2 Hard
       { mod:1, cat:4, diff:'Easy', type:'mcq', q:'Conjugate "sein" for "ihr" (you all informal):', opts:['seid','sind','ist','bist'], a:'seid', exp:'ihr seid.' },
       { mod:1, cat:1, diff:'Easy', q:'Fill in: Wir ___ (lernen) Deutsch.', a:'lernen', exp:'First-person plural takes -en.' },
-      { mod:1, cat:0, diff:'Easy', type:'mcq', q:'Which word expresses liking an activity?', opts:['gern','nicht','sehr','nur'], a:'gern', exp:'Ich spiele gern Fußball.' },
-      { mod:1, cat:4, diff:'Moderate', type:'mcq', q:'Conjugate "fahren" for "er":', opts:['fährt','fahrt','fährst','fahren'], a:'fährt', exp:'Stem vowel a → ä.' },
+      { mod:1, cat:4, diff:'Moderate', type:'mcq', q:'Conjugate "arbeiten": "Mein Vater ___ als Professor."', opts:['arbeitet','arbeitst','arbeiten','arbeit'], a:'arbeitet', exp:'Stem ending in -t adds extra -e-.' },
       { mod:1, cat:2, diff:'Moderate', q:'Type the German for "That is right / correct":', a:'Das stimmt', exp:'Useful classroom phrase.' },
-      { mod:1, cat:4, diff:'Hard', q:'For verb stems ending in -t (arbeiten), "du" takes:', opts:['arbeitest','arbeitst','arbeiten','arbeitet'], a:'arbeitest', exp:'Adds extra -e-.' },
+      { mod:1, cat:4, diff:'Hard', type:'mcq', q:'Conjugate "schlafen": "Wie lange ___ er?" (Hint: stem vowel a → ä)', opts:['schläft','schlaft','schläfst','schlafen'], a:'schläft', exp:'Stem-vowel change a → ä.' },
+      { mod:1, cat:4, diff:'Hard', q:'Preposition: "Frau Anita arbeitet ___ Siemens." (Hint: preposition for company names)', a:'bei', exp:'Company names always take bei.' },
 
+      // Module 3 (mod: 2) — 2 Easy, 2 Moderate, 2 Hard
       { mod:2, cat:4, diff:'Easy', type:'mcq', q:'Which article changes in the Akkusativ case?', opts:['Masculine singular','Feminine singular','Neuter singular','Plural'], a:'Masculine singular', exp:'der → den, ein → einen.' },
       { mod:2, cat:1, diff:'Easy', q:'Fill in: Ich habe ___ (no) Bruder.', a:'keinen', exp:'Masculine Akkusativ.' },
       { mod:2, cat:0, diff:'Moderate', type:'mcq', q:'Which preposition pairs with "Nacht" (at night)?', opts:['in der Nacht','am Nacht','um Nacht','im Nacht'], a:'in der Nacht', exp:'Fixed exception.' },
-      { mod:2, cat:4, diff:'Moderate', type:'mcq', q:'Which prefix is INSEPARABLE?', opts:['ver-','auf-','ein-','an-'], a:'ver-', exp:'be-, ge-, er-, ver-, zer- never split.' },
       { mod:2, cat:2, diff:'Moderate', q:'Type the German for "On the weekend":', a:'Am Wochenende', exp:'Uses am.' },
-      { mod:2, cat:4, diff:'Hard', q:'Conjugate "anrufen" (he calls) with verb-second rule:', opts:['Er ruft an','Er anruft','Er ruft an-','Anruft er'], a:'Er ruft an', exp:'Prefix goes to end.' },
+      { mod:2, cat:4, diff:'Hard', type:'mcq', q:'Modal verb sentence: "Mein Bruder ___ nicht im Zimmer rauchen." (Hint: dürfen = allowed to)', opts:['darf','darfst','dürfen','durft'], a:'darf', exp:'dürfen for er/sie/es is darf.' },
+      { mod:2, cat:4, diff:'Hard', q:'Conjugate "anrufen" (he calls) with verb-second rule (Hint: split prefix to end):', a:'Er ruft an', exp:'Separable prefix moves to the end.' },
 
+      // Module 4 (mod: 3) — 2 Easy, 2 Moderate, 2 Hard
       { mod:3, cat:0, diff:'Easy', type:'mcq', q:'What does "Stimmt so!" mean?', opts:['Keep the change!','Check, please!','Enjoy your meal!','I am hungry!'], a:'Keep the change!', exp:'Café expression.' },
       { mod:3, cat:1, diff:'Easy', q:'Fill in: Ich habe ___ (no) Zeit.', a:'keine', exp:'die Zeit is feminine.' },
       { mod:3, cat:4, diff:'Moderate', type:'mcq', q:'What is the gender of "Wasser"?', opts:['Neuter (das)','Masculine (der)','Feminine (die)','Plural'], a:'Neuter (das)', exp:'das Wasser, das Bier.' },
-      { mod:3, cat:2, diff:'Moderate', q:'Type the German for "Enjoy your meal!":', a:'Guten Appetit', exp:'Dining phrase.' },
-      { mod:3, cat:4, diff:'Hard', type:'mcq', q:'To negate an adjective ("not expensive"), use:', opts:['nicht','kein','keine','keinen'], a:'nicht', exp:'Das Essen ist nicht teuer.' },
-      { mod:3, cat:0, diff:'Hard', type:'mcq', q:'"Zusammen oder getrennt?" asks:', opts:['Together or separately?','Hot or cold?','Cash or card?','Here or to go?'], a:'Together or separately?', exp:'Paying the bill.' },
+      { mod:3, cat:2, diff:'Moderate', q:'How do you say "17:00" in German?', a:'siebzehn Uhr', exp:'24-hour clock format.' },
+      { mod:3, cat:4, diff:'Hard', type:'mcq', q:'To negate an adjective ("not expensive"), use: (Hint: kein is only for nouns)', opts:['nicht','kein','keine','keinen'], a:'nicht', exp:'Das Essen ist nicht teuer.' },
+      { mod:3, cat:0, diff:'Hard', q:'Fill in: "Ich habe ___ Antwort." (no answer, die Antwort) (Hint: feminine kein)', a:'keine', exp:'Feminine Akkusativ negation.' },
 
+      // Module 5 (mod: 4) — 2 Easy, 2 Moderate, 2 Hard
       { mod:4, cat:0, diff:'Easy', type:'mcq', q:'What does "Warum?" mean?', opts:['Why?','Where?','Who?','When?'], a:'Why?', exp:'Answered with weil.' },
-      { mod:4, cat:1, diff:'Easy', q:'Fill in: ___ wohnen Sie? (static location)', a:'Wo', exp:'Static location.' },
+      { mod:4, cat:1, diff:'Easy', q:'Fill in: "___ kommen Sie?" (origin)', a:'Woher', exp:'Use woher for origin.' },
       { mod:4, cat:4, diff:'Moderate', type:'mcq', q:'After "Liebe Anna," the first word of the email is:', opts:['lowercase','uppercase','bold','underlined'], a:'lowercase', exp:'Standard German letter convention.' },
       { mod:4, cat:2, diff:'Moderate', q:'Type the German for "Yours sincerely" (formal):', a:'Mit freundlichen Grüßen', exp:'Formal closing.' },
-      { mod:4, cat:4, diff:'Hard', type:'mcq', q:'Which asks "where to" (direction)?', opts:['Wohin?','Woher?','Wo?','Was?'], a:'Wohin?', exp:'Motion toward a place.' },
-      { mod:4, cat:0, diff:'Hard', type:'mcq', q:'"Es gibt" is always followed by which case?', opts:['Akkusativ','Nominativ','Dativ','Genitiv'], a:'Akkusativ', exp:'Es gibt einen Tisch.' }
+      { mod:4, cat:4, diff:'Hard', type:'mcq', q:'Which asks "where to" (direction)? (Hint: Wo + hin)', opts:['Wohin?','Woher?','Wo?','Was?'], a:'Wohin?', exp:'Motion toward a place.' },
+      { mod:4, cat:0, diff:'Hard', q:'"Es gibt" is always followed by which case? (Hint: der → den)', a:'Akkusativ', exp:'Es gibt einen Tisch.' }
     ],
-    // 3: JAPANESE (30 unique, BJAP101L CAT/FAT Aligned)
+
+    // 3: JAPANESE (30 unique — 10 Easy, 10 Moderate, 10 Hard)
     [
+      // Module 1 (mod: 0) — 2 Easy, 2 Moderate, 2 Hard
       { mod:0, cat:0, diff:'Easy', type:'mcq', q:'Which script is used for foreign loanwords like コーヒー?', opts:['Katakana','Hiragana','Kanji','Romaji'], a:'Katakana', exp:'Used for loanwords & foreign names.' },
-      { mod:0, cat:4, diff:'Easy', type:'mcq', q:'What is the sentence word order in Japanese?', opts:['S-O-V','S-V-O','V-S-O','O-V-S'], a:'S-O-V', exp:'Verb always goes at the end.' },
-      { mod:0, cat:2, diff:'Easy', q:'Type "Good night" in Hiragana:', a:'おやすみなさい', exp:'Polite bedtime greeting.' },
-      { mod:0, cat:0, diff:'Moderate', type:'mcq', q:'What does suffix -じん mean (e.g., にほんじん)?', opts:['person / nationality','language','year old','country'], a:'person / nationality', exp:'-ご means language.' },
-      { mod:0, cat:0, diff:'Moderate', q:'How do you say "8 years old" in Hiragana?', opts:['はっさい','はちさい','いっさい','はたち'], a:'はっさい', exp:'Irregular double-consonant sound.' },
-      { mod:0, cat:4, diff:'Hard', q:'Which particle marks the ability verb できます?', opts:['が','を','で','へ'], a:'が', exp:'にほんごが できます.' },
+      { mod:0, cat:2, diff:'Easy', q:'Type "Good night" (polite) in Hiragana:', a:'おやすみなさい', exp:'Polite bedtime greeting.' },
+      { mod:0, cat:0, diff:'Moderate', type:'mcq', q:'Identify the Hiragana for "NI":', opts:['に','き','ぬ','め'], a:'に', exp:'に = ni, き = ki, ぬ = nu, め = me.' },
+      { mod:0, cat:0, diff:'Moderate', q:'How do you say "8 years old" in Hiragana?', a:'はっさい', exp:'Irregular double-consonant sound.' },
+      { mod:0, cat:4, diff:'Hard', type:'mcq', q:'Which particle marks the ability verb できます? (Hint: subject marker)', opts:['が','を','で','へ'], a:'が', exp:'にほんごが できます.' },
+      { mod:0, cat:2, diff:'Hard', q:'Type "1 year old" in Hiragana (Hint: uses small っ):', a:'いっさい', exp:'High-frequency irregular age counter.' },
 
+      // Module 2 (mod: 1) — 2 Easy, 2 Moderate, 2 Hard
       { mod:1, cat:4, diff:'Easy', type:'mcq', q:'Which verb means "exists" for living things (people/pets)?', opts:['います','あります','します','いきます'], a:'います', exp:'Objects/plants use あります.' },
-      { mod:1, cat:0, diff:'Easy', type:'mcq', q:'What is the humble (Uchi) word for "my mother"?', opts:['はは','おかあさん','ちち','あね'], a:'はは', exp:'Use おかあさん for someone else’s mother.' },
-      { mod:1, cat:2, diff:'Easy', q:'Type "homemaker" in Hiragana:', a:'せんぎょうしゅふ', exp:'Module 2 occupation vocab.' },
+      { mod:1, cat:0, diff:'Easy', q:'What is the humble (Uchi) word for "my mother"?', a:'はは', exp:'Use おかあさん for someone else’s mother.' },
       { mod:1, cat:4, diff:'Moderate', type:'mcq', q:'Which verb does a TREE (き) take for existence?', opts:['あります','います','すみます','きます'], a:'あります', exp:'Plants are non-living in Japanese grammar.' },
-      { mod:1, cat:0, diff:'Moderate', q:'What does けんきゅうしゃ mean?', opts:['researcher','doctor','student','teacher'], a:'researcher', exp:'Module 2 occupation.' },
-      { mod:1, cat:4, diff:'Hard', q:'Fill in: きょうしつ ___ せんせいが います。', a:'に', exp:'Location of existence uses に.' },
+      { mod:1, cat:0, diff:'Moderate', q:'What does けんきゅうしゃ mean?', a:'researcher', exp:'Common occupation vocabulary.' },
+      { mod:1, cat:4, diff:'Hard', type:'mcq', q:'Fill in: "おうさんは とうきょう ___ すんでいます。" (Hint: particle for living location)', opts:['に','で','を','へ'], a:'に', exp:'Location of residence always takes に.' },
+      { mod:1, cat:3, diff:'Hard', q:'Error correction: "かのじょの ともだちに エンジニアです。" (Hint: fix the topic marker)', a:'かのじょの ともだちは エンジニアです。', exp:'Topic marker should be は, not に.' },
 
+      // Module 3 (mod: 2) — 2 Easy, 2 Moderate, 2 Hard
       { mod:2, cat:0, diff:'Easy', type:'mcq', q:'What do you say BEFORE eating a meal?', opts:['いただきます','ごちそうさまでした','すみません','さようなら'], a:'いただきます', exp:'After eating: ごちそうさまでした.' },
-      { mod:2, cat:4, diff:'Easy', type:'mcq', q:'What is the negative polite form of おおきい?', opts:['おおきくないです','おおきいじゃないです','おおきいじゃない','おおきません'], a:'おおきくないです', exp:'Drop い, add くないです.' },
-      { mod:2, cat:2, diff:'Moderate', q:'Type "Before eating" phrase in Hiragana:', a:'いただきます', exp:'Cultural greeting.' },
+      { mod:2, cat:4, diff:'Easy', q:'Type the negative polite form of おおきい (big):', a:'おおきくないです', exp:'Drop い, add くないです.' },
       { mod:2, cat:4, diff:'Moderate', type:'mcq', q:'How do you connect きれい (な-adj) before a noun (はな)?', opts:['きれいな はな','きれい はな','きれいく はな','きれいのはな'], a:'きれいな はな', exp:'な-adjectives add な before nouns.' },
-      { mod:2, cat:0, diff:'Hard', type:'mcq', q:'Which means "quiet" (な-adjective)?', opts:['しずか','ゆうめい','やすい','ふるい'], a:'しずか', exp:'しずかな へや.' },
-      { mod:2, cat:4, diff:'Hard', q:'Fill in: いちばん すきな たべもの ___ カレーです。', a:'は', exp:'Topic marker は.' },
+      { mod:2, cat:2, diff:'Moderate', q:'Translate the joining form "wide and" from ひろい (wide):', a:'ひろくて', exp:'い-adjective joining form: drop い, add くて.' },
+      { mod:2, cat:0, diff:'Hard', type:'mcq', q:'Which means "quiet" (な-adjective)? (Hint: しずかな へや)', opts:['しずか','ゆうめい','やすい','ふるい'], a:'しずか', exp:'しずか = quiet.' },
+      { mod:2, cat:4, diff:'Hard', q:'Fill in: "いちばん すきな たべもの ___ カレーです。" (Hint: topic marker)', a:'は', exp:'Topic marker は.' },
 
+      // Module 4 (mod: 3) — 2 Easy, 2 Moderate, 2 Hard
       { mod:3, cat:0, diff:'Easy', type:'mcq', q:'What day of the week is どようび?', opts:['Saturday','Sunday','Monday','Friday'], a:'Saturday', exp:'にちようび = Sunday.' },
-      { mod:3, cat:1, diff:'Easy', q:'Fill in: ごぜん9じ ___ ごご5じまで。', a:'から', exp:'から ... まで (from ... to).' },
+      { mod:3, cat:1, diff:'Easy', q:'Fill in: "ごぜん9じ ___ ごご5じまで。"', a:'から', exp:'から ... まで (from ... to).' },
       { mod:3, cat:4, diff:'Moderate', type:'mcq', q:'What is the past negative polite form of -ます?', opts:['-ませんでした','-ました','-ません','-ますでした'], a:'-ませんでした', exp:'Core polite conjugation.' },
-      { mod:3, cat:0, diff:'Moderate', q:'What does かじを します mean?', opts:['do housework','watch TV','wake up','sleep'], a:'do housework', exp:'Module 4 routine vocab.' },
-      { mod:3, cat:4, diff:'Hard', type:'mcq', q:'Which particle marks the PLACE of an action (e.g., study in library)?', opts:['で','に','へ','の'], a:'で', exp:'としょかんで べんきょうします.' },
-      { mod:3, cat:2, diff:'Hard', q:'Type "yesterday" in Hiragana:', a:'きのう', exp:'Takes NO に particle.' },
+      { mod:3, cat:0, diff:'Moderate', q:'What does "かじを します" mean?', a:'do housework', exp:'Common daily routine phrase.' },
+      { mod:3, cat:4, diff:'Hard', type:'mcq', q:'Which particle marks the PLACE of an action (e.g., study in library)? (Hint: NOT に)', opts:['で','に','へ','の'], a:'で', exp:'としょかんで べんきょうします.' },
+      { mod:3, cat:2, diff:'Hard', q:'Type "yesterday" in Hiragana (Hint: き...):', a:'きのう', exp:'Relative time word takes NO に particle.' },
 
+      // Module 5 (mod: 4) — 2 Easy, 2 Moderate, 2 Hard
       { mod:4, cat:0, diff:'Easy', type:'mcq', q:'Which means "over there" (far from both)?', opts:['あそこ','ここ','そこ','どこ'], a:'あそこ', exp:'KO-SO-A-DO place grid.' },
       { mod:4, cat:1, diff:'Easy', q:'Fill in: ___ ですか。(How much is it?)', a:'いくら', exp:'Shopping question word.' },
-      { mod:4, cat:4, diff:'Moderate', type:'mcq', q:'Which is the polite direction form for "where"?', opts:['どちら','どこ','どれ','どの'], a:'どちら', exp:'こち ら / そちら / あちら / どちら.' },
+      { mod:4, cat:4, diff:'Moderate', type:'mcq', q:'Which is the polite direction form for "where"?', opts:['どちら','どこ','どれ','どの'], a:'どちら', exp:'こちら / そちら / あちら / どちら.' },
       { mod:4, cat:0, diff:'Moderate', q:'Type "when" in Hiragana:', a:'いつ', exp:'e.g., たんじょうびは いつですか.' },
-      { mod:4, cat:4, diff:'Hard', type:'mcq', q:'In "これは なん ですか", why is なん used instead of なに?', opts:['Before d/t/n sounds','Because it is plural','Because it is polite','Because it is past'], a:'Before d/t/n sounds', exp:'Sound assimilation.' },
-      { mod:4, cat:2, diff:'Hard', q:'Type the standalone word for "which one?":', a:'どれ', exp:'KO-SO-A-DO thing pronoun.' }
+      { mod:4, cat:4, diff:'Hard', type:'mcq', q:'In "これは なん ですか", why is なん used instead of なに? (Hint: look at the first letter of です)', opts:['Before d/t/n sounds','Because it is plural','Because it is polite','Because it is past'], a:'Before d/t/n sounds', exp:'Sound assimilation.' },
+      { mod:4, cat:2, diff:'Hard', q:'In "これは チーズバーガーです。でも、それは コーラじゃないです。", type the Japanese word for "but" (Hint: 2 chars):', a:'でも', exp:'でも means "but / however".' }
     ]
   ];
 
@@ -2927,14 +2949,55 @@
   }
 
   // Dedicated Quiz Engine using QUIZ_BANK (Completely separate from Practice Bank!)
+// Dedicated Quiz Engine using QUIZ_BANK (Balanced Easy / Moderate / Hard for 10, 20, 25, 30)
   function startQuiz() {
     const bank = QUIZ_BANK[state.lang] || [];
     const pool = bank.filter(item => state.quizScope === 'all' || item.mod === state.mod);
-    const items = [];
-    for (let i = 0; i < state.quizLen; i++) {
-      items.push(pool[i % pool.length]);
-    }
-    items.sort(() => Math.random() - 0.5);
+
+    // Helper to shuffle an array
+    const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
+
+    // Split pool by difficulty and shuffle each group
+    const easy = shuffle(pool.filter(q => q.diff === 'Easy'));
+    const mod  = shuffle(pool.filter(q => q.diff === 'Moderate'));
+    const hard = shuffle(pool.filter(q => q.diff === 'Hard'));
+
+    const total = state.quizLen;
+    const base = Math.floor(total / 3);
+    const rem = total % 3;
+
+    // Equal split for every quiz length:
+    // 10 -> 4 Easy, 3 Moderate, 3 Hard
+    // 20 -> 7 Easy, 7 Moderate, 6 Hard
+    // 25 -> 9 Easy, 8 Moderate, 8 Hard
+    // 30 -> 10 Easy, 10 Moderate, 10 Hard
+    const splits = {
+      10: { Easy: 4, Moderate: 3, Hard: 3 },
+      20: { Easy: 7, Moderate: 7, Hard: 6 },
+      25: { Easy: 9, Moderate: 8, Hard: 8 },
+      30: { Easy: 10, Moderate: 10, Hard: 10 }
+    };
+    const takeCount = splits[total] || {
+      Easy: base + (rem >= 1 ? 1 : 0),
+      Moderate: base + (rem >= 2 ? 1 : 0),
+      Hard: base
+    };
+
+    const pickFrom = (arr, count) => {
+      const res = [];
+      if (!arr.length) return res;
+      for (let i = 0; i < count; i++) {
+        res.push(arr[i % arr.length]);
+      }
+      return res;
+    };
+
+    const items = shuffle([
+      ...pickFrom(easy, takeCount.Easy),
+      ...pickFrom(mod, takeCount.Moderate),
+      ...pickFrom(hard, takeCount.Hard)
+    ]);
+
     state.quizItems = items;
     state.quizIdx = 0;
     state.quizScore = 0;
